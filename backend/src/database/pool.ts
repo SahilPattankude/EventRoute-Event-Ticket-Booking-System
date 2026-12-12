@@ -13,9 +13,32 @@ function isLocalDatabaseUrl(connectionString: string): boolean {
   }
 }
 
+function resolveCaCertificate(sslCaPath?: string): string | undefined {
+  if (sslCaPath?.trim() && fs.existsSync(sslCaPath.trim())) {
+    return fs.readFileSync(sslCaPath.trim(), 'utf-8');
+  }
+
+  const inlineCa = process.env.DATABASE_SSL_CA?.trim();
+  if (inlineCa) {
+    return inlineCa.replace(/\\n/g, '\n');
+  }
+
+  const envCaPath = process.env.DATABASE_SSL_CA_PATH?.trim();
+  if (envCaPath && fs.existsSync(envCaPath)) {
+    return fs.readFileSync(envCaPath, 'utf-8');
+  }
+
+  const defaultCaPath = path.resolve(__dirname, '../../certs/prod-ca-2021.crt');
+  if (fs.existsSync(defaultCaPath)) {
+    return fs.readFileSync(defaultCaPath, 'utf-8');
+  }
+
+  return undefined;
+}
+
 /**
  * Builds PostgreSQL pool configuration with strict TLS verification for remote hosts,
- * optionally loading Supabase's Root CA certificate when present on disk.
+ * optionally loading Supabase's Root CA certificate from path or DATABASE_SSL_CA.
  */
 export function buildPoolConfig(
   connectionString: string,
@@ -30,19 +53,8 @@ export function buildPoolConfig(
   };
 
   if (!isLocalDatabaseUrl(connectionString)) {
-    const resolvedCaPath =
-      sslCaPath?.trim() ||
-      process.env.DATABASE_SSL_CA_PATH?.trim() ||
-      path.resolve(__dirname, '../../certs/prod-ca-2021.crt');
-
-    if (fs.existsSync(resolvedCaPath)) {
-      config.ssl = {
-        rejectUnauthorized: true,
-        ca: fs.readFileSync(resolvedCaPath, 'utf-8'),
-      };
-    } else {
-      config.ssl = { rejectUnauthorized: true };
-    }
+    const ca = resolveCaCertificate(sslCaPath);
+    config.ssl = ca ? { rejectUnauthorized: true, ca } : { rejectUnauthorized: true };
   }
 
   return config;

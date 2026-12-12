@@ -23,10 +23,15 @@ export interface AppDependencies {
 export function createApp(deps: AppDependencies = {}): Express {
   const app = express();
 
+  const allowedOrigins = (deps.corsOrigin ?? 'http://localhost:5173')
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+
   app.use(helmet());
   app.use(
     cors({
-      origin: deps.corsOrigin ?? 'http://localhost:5173',
+      origin: allowedOrigins.length === 1 ? allowedOrigins[0] : allowedOrigins,
     })
   );
   app.use(express.json());

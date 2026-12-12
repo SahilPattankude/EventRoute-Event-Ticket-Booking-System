@@ -36,6 +36,8 @@ export interface EventMutationPayload {
 }
 
 export function createApiClient(config: ApiClientConfig) {
+  const baseUrl = (config.baseUrl ?? '').trim().replace(/\/+$/, '');
+
   async function request<T>(
     path: string,
     options: RequestInit = {},
@@ -51,7 +53,8 @@ export function createApiClient(config: ApiClientConfig) {
       headers.set('Authorization', `Bearer ${token}`);
     }
 
-    const response = await fetch(path, {
+    const url = baseUrl ? `${baseUrl}${path}` : path;
+    const response = await fetch(url, {
       ...options,
       headers,
     });

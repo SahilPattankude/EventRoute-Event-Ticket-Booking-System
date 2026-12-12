@@ -66,6 +66,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       createApiClient({
         getToken: () => token,
         onUnauthorized: logout,
+        baseUrl: import.meta.env.VITE_API_BASE_URL,
       }),
     [token, logout]
   );

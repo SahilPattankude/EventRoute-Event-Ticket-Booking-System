@@ -4,11 +4,11 @@
 
 | Layer | Suite Command | Executed Status | Passed / Failed | Coverage (Stmts / Branch / Funcs / Lines) |
 |---|---|---|---|---|
-| Backend Unit & Supertest API | `npm run test:unit -- --runInBand --coverage` | Executed & Passed | 17 suites / 61 tests passed, 0 failed | 95.02% / 81.86% / 97.61% / 95.10% |
+| Backend Unit & Supertest API | `npm run test:unit -- --runInBand --coverage` | Executed & Passed | 17 suites / 63 tests passed, 0 failed | 94.19% / 81.53% / 97.65% / 94.26% |
 | Backend PostgreSQL Integration & Concurrency | `npm run test:integration` | **Pending Execution** | 0 executed (requires local PostgreSQL via `TEST_DATABASE_URL`) | — |
 | Backend Typecheck | `npm run typecheck` | Executed & Passed | 0 errors | — |
 | Backend Production Build | `npm run build` | Executed & Passed | Compiled cleanly | — |
-| Frontend Component & Routing Tests | `npm run test:coverage` | Executed & Passed | 7 files / 19 tests passed, 0 failed | 92.68% / 80.36% / 81.25% / 92.68% |
+| Frontend Component & Routing Tests | `npm run test:coverage` | Executed & Passed | 8 files / 20 tests passed, 0 failed | 92.69% / 80.56% / 81.44% / 92.69% |
 | Frontend Typecheck | `npm run typecheck` | Executed & Passed | 0 errors | — |
 | Frontend Production Build | `npm run build` | Executed & Passed | Built cleanly (`vite build`) | — |
 
@@ -23,15 +23,15 @@ npm.cmd run test:unit -- --runInBand --coverage
 ```
 
 - **Test Suites:** `17 passed, 17 total`
-- **Tests:** `61 passed, 61 total`
+- **Tests:** `63 passed, 63 total`
 - **Uncovered / Shortfall Notes:**
-  - Overall statement coverage (`95.02%`), function coverage (`97.61%`), and line coverage (`95.10%`) exceed 90%.
-  - Overall branch coverage (`81.86%`) is below 90%, primarily due to defensive edge branches in controllers (`bookingController.ts`, `eventController.ts`), `pool.ts`, `env.ts`, `jwtTokenService.ts` fallbacks, and live PostgreSQL transaction edge branches not executed without a running PostgreSQL instance.
+  - Overall statement coverage (`94.19%`), function coverage (`97.65%`), and line coverage (`94.26%`) exceed 90%.
+  - Overall branch coverage (`81.53%`) is below 90%, primarily due to defensive edge branches in controllers (`bookingController.ts`, `eventController.ts`), `pool.ts`, `env.ts`, `jwtTokenService.ts` fallbacks, and live PostgreSQL transaction edge branches not executed without a running PostgreSQL instance.
 
 ### Covered Test Suites (`backend/tests/unit`)
-- `app.test.ts` — Express health endpoint and `helmet` security headers
+- `app.test.ts` — Express health endpoint, `helmet` security headers, and multi-origin `CORS_ORIGIN` parsing
 - `env.test.ts` — Environment schema validation (`JWT_SECRET >= 32 chars`, URL/host validation, `validateTestDatabaseUrl` safeguards)
-- `database.test.ts` — `PgTransactionManager` (`BEGIN`/`COMMIT`/`ROLLBACK` and client release), `runMigrations` ordering/idempotency, `ENABLE ROW LEVEL SECURITY` check on `001_initial_schema.sql`, and `buildPoolConfig` strict TLS / CA certificate loading
+- `database.test.ts` — `PgTransactionManager` (`BEGIN`/`COMMIT`/`ROLLBACK` and client release), `runMigrations` ordering/idempotency, `ENABLE ROW LEVEL SECURITY` check on `001_initial_schema.sql`, and `buildPoolConfig` strict TLS / `DATABASE_SSL_CA` & `.crt` loading
 - `repositories.test.ts` — Parameterized SQL generation, email normalization, Postgres `23505` / `23503` error mapping, locking, and atomic seat updates
 - `authService.test.ts` — Normal user registration, case-insensitive duplicate email checks, bcrypt verification, generic invalid login response, and JWT expiry/verification
 - `authRoutes.test.ts` — Public `/api/auth/register` & `/api/auth/login` Supertest routes, passwordHash omission, and login rate limiting (`429`)
@@ -57,12 +57,13 @@ Command executed in `/frontend`:
 npm.cmd run test:coverage
 ```
 
-- **Test Files:** `7 passed (7)`
-- **Tests:** `19 passed (19)`
-- **Coverage:** `92.68%` Statements / `80.36%` Branches / `81.25%` Functions / `92.68%` Lines
-- **Build (`npm run build`):** `dist/index.html` (`0.88 kB`), CSS (`23.39 kB`), JS (`335.18 kB`) via `tsc -b && vite build`.
+- **Test Files:** `8 passed (8)`
+- **Tests:** `20 passed (20)`
+- **Coverage:** `92.69%` Statements / `80.56%` Branches / `81.44%` Functions / `92.69%` Lines
+- **Build (`npm run build`):** `dist/index.html` (`0.88 kB`), CSS (`23.42 kB`), JS (`335.26 kB`) via `tsc -b && vite build`.
 
 ### Covered Frontend Suites (`frontend/src/tests`)
+- `apiClient.test.ts` — Optional hosted `VITE_API_BASE_URL` prefixing and relative `/api` fallback
 - `currency.test.ts` — INR paise formatting (`formatInrFromPaise`), rupee-to-paise conversion, and validation
 - `authPages.test.tsx` — Login/Register client-side validation, API error banners, password visibility toggle, and redirect on success
 - `eventsDashboard.test.tsx` — Event card rendering in INR, sold-out/started disabled Book buttons with reasons, rupee-to-paise search filters, clear filters, and admin nav hiding

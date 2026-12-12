@@ -140,6 +140,17 @@ npm run seed:demo     # Idempotently creates sample upcoming events (refuses NOD
   npm run dev
   ```
 
+### 8. Deploying to Vercel (Monorepo: Backend + Frontend Projects)
+
+Create two Vercel projects pointing to the same Git repository:
+
+1. **Backend Project (`Root Directory: backend`)**
+   - Uses [backend/api/index.ts](backend/api/index.ts) and [backend/vercel.json](backend/vercel.json) to serve Express endpoints serverlessly.
+   - Set Environment Variables in Vercel: `NODE_ENV=production`, `DATABASE_URL` (Supabase Session Pooler port `5432`), `DATABASE_SSL_CA` (paste contents of `prod-ca-2021.crt` with `\n` or multiline PEM), `JWT_SECRET` (32+ chars), `JWT_EXPIRES_IN=24h`, and `CORS_ORIGIN` (comma-separated allowed origins, e.g. `https://<frontend>.vercel.app,http://localhost:5173`).
+2. **Frontend Project (`Root Directory: frontend`)**
+   - Uses [frontend/vercel.json](frontend/vercel.json) SPA rewrites so client routes (`/login`, `/bookings`, `/admin`) work on page refresh.
+   - Set `VITE_API_BASE_URL=https://<your-backend-project>.vercel.app` before deploying.
+
 ---
 
 ## Testing & Verification Commands
@@ -163,8 +174,8 @@ npm run build               # tsc -b && vite build
 ```
 
 ### Observed Coverage Summary (Latest Executed Run)
-- **Backend Unit & API (`17 suites, 61 tests passed`):** `95.02%` Statements | `81.86%` Branches | `97.61%` Functions | `95.10%` Lines. *(Backend PostgreSQL integration suite execution is pending Docker/local Postgres setup; see [TEST_REPORT.md](TEST_REPORT.md).)*
-- **Frontend Component & Routing (`7 files, 19 tests passed`):** `92.68%` Statements | `80.36%` Branches | `81.25%` Functions | `92.68%` Lines.
+- **Backend Unit & API (`17 suites, 63 tests passed`):** `94.19%` Statements | `81.53%` Branches | `97.65%` Functions | `94.26%` Lines. *(Backend PostgreSQL integration suite execution is pending Docker/local Postgres setup; see [TEST_REPORT.md](TEST_REPORT.md).)*
+- **Frontend Component & Routing (`8 files, 20 tests passed`):** `92.69%` Statements | `80.56%` Branches | `81.44%` Functions | `92.69%` Lines.
 
 ---
 
