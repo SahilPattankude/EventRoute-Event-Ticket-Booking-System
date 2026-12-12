@@ -110,3 +110,34 @@ describe('SQL Migrator & Initial Schema', () => {
     expect(sql).toMatch(/ALTER TABLE\s+bookings\s+ENABLE ROW LEVEL SECURITY/i);
   });
 });
+
+import { buildPoolConfig } from '../../src/database/pool';
+
+describe('buildPoolConfig TLS configuration', () => {
+  it('enforces rejectUnauthorized: true for remote hosts and loads custom CA certificate when present', () => {
+    const tempDir = fs.mkdtempSync(path.join(__dirname, 'tmp-cert-'));
+    const certPath = path.join(tempDir, 'supabase-ca.crt');
+    fs.writeFileSync(certPath, '-----BEGIN CERTIFICATE-----\nFAKE_CA\n-----END CERTIFICATE-----\n');
+
+    try {
+      const remoteConfig = buildPoolConfig(
+        'postgresql://postgres.ref:pass@aws-0-ap-south-1.pooler.supabase.com:5432/postgres',
+        10,
+        certPath
+      );
+      expect(remoteConfig.ssl).toEqual({
+        rejectUnauthorized: true,
+        ca: '-----BEGIN CERTIFICATE-----\nFAKE_CA\n-----END CERTIFICATE-----\n',
+      });
+
+      const localConfig = buildPoolConfig(
+        'postgresql://postgres:postgres@localhost:5433/event_booking_test',
+        5,
+        certPath
+      );
+      expect(localConfig.ssl).toBeUndefined();
+    } finally {
+      fs.rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+});
