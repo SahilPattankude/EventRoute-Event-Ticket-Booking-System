@@ -1,6 +1,13 @@
 import { z } from 'zod';
 
-export const ticketsCountSchema = z
-  .number({ invalid_type_error: 'Tickets must be a whole number of at least 1' })
-  .int('Tickets must be a whole number of at least 1')
-  .min(1, 'Tickets must be a whole number of at least 1');
+function createPositiveWholeIntSchema(fieldLabel: string) {
+  const message = `${fieldLabel} must be a whole number of at least 1`;
+  return z
+    .number({ invalid_type_error: message })
+    .int(message)
+    .min(1, message);
+}
+
+export const ticketsCountSchema = createPositiveWholeIntSchema('Tickets');
+
+export const seatsCountSchema = createPositiveWholeIntSchema('Seats');

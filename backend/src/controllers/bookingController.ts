@@ -25,10 +25,18 @@ export class BookingController {
   };
 
   addSeats = async (
-    _req: Request,
-    _res: Response,
+    req: Request,
+    res: Response,
     next: NextFunction
   ): Promise<void> => {
-    next(new Error('Not implemented'));
+    try {
+      const updatedEvent = await this.bookingService.addSeats(
+        String(req.params.id),
+        req.body?.seats
+      );
+      res.status(200).json(updatedEvent);
+    } catch (error) {
+      next(error);
+    }
   };
 }

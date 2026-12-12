@@ -2,7 +2,7 @@ import { ITransactionManager } from '../interfaces/database';
 import { IBookingRepository, IEventRepository } from '../interfaces/repositories';
 import { Booking, Clock, Event } from '../types/domain';
 import { AppError } from '../utils/errors';
-import { ticketsCountSchema } from '../validators/bookingValidators';
+import { seatsCountSchema, ticketsCountSchema } from '../validators/bookingValidators';
 
 /**
  * Coordinates ticket booking, seat additions, user booking history, and cancellations.
@@ -84,7 +84,30 @@ export class BookingService {
     });
   }
 
-  async addSeats(_eventId: string, _seatsInput: unknown): Promise<Event> {
-    throw new Error('Not implemented');
+  async addSeats(eventId: string, seatsInput: unknown): Promise<Event> {
+    const existing = await this.eventRepo.findById(eventId);
+    if (!existing) {
+      throw new AppError(404, 'EVENT_NOT_FOUND', 'Event not found');
+    }
+
+    const parsedSeats = seatsCountSchema.safeParse(seatsInput);
+    if (!parsedSeats.success) {
+      throw new AppError(
+        400,
+        'INVALID_SEATS_COUNT',
+        'Seats must be a whole number of at least 1'
+      );
+    }
+
+    const updated = await this.eventRepo.addSeats(
+      eventId,
+      parsedSeats.data,
+      this.clock.now()
+    );
+    if (!updated) {
+      throw new AppError(404, 'EVENT_NOT_FOUND', 'Event not found');
+    }
+
+    return updated;
   }
 }
