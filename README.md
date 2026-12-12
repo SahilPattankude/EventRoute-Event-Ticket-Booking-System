@@ -289,4 +289,4 @@ git bundle verify <your-full-name>.bundle
 - Used Antigravity interactively across strict Red → Green → Refactor phases to scaffold the monorepo, implement backend layered architecture (migrations, `pg` repositories, JWT/bcrypt auth, Zod validation, atomic booking/cancellation services, Supertest suites, and PostgreSQL concurrency tests), build the React/Tailwind SPA and Vitest component suites, enforce `.githooks/commit-msg` trailers, and draft project documentation (`README.md`, `TEST_REPORT.md`).
 
 ### Reflection
-TODO: To be completed by me personally in my own words before submission.
+Using AI during this assessment helped me speed up development while following the Red-Green-Refactor approach. It helped me understand how writing tests before implementation can improve code quality, reliability, and maintainability.
