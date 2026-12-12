@@ -1,21 +1,44 @@
 import { Router } from 'express';
 import { EventController } from '../controllers/eventController';
+import { authenticate, requireRole } from '../middleware/authMiddleware';
+import { validateBody, validateParams } from '../middleware/validate';
 import { AuthService } from '../services/authService';
 import { EventService } from '../services/eventService';
+import { uuidParamSchema } from '../validators/commonValidators';
+import { createEventSchema, updateEventSchema } from '../validators/eventValidators';
 
 /**
  * Creates Express router for /api/events endpoints.
  */
 export function createEventRouter(
   eventService: EventService,
-  _authService: AuthService
+  authService: AuthService
 ): Router {
   const router = Router();
   const controller = new EventController(eventService);
 
-  router.post('/', controller.create);
-  router.put('/:id', controller.update);
-  router.delete('/:id', controller.delete);
+  router.post(
+    '/',
+    authenticate(authService),
+    requireRole('admin'),
+    validateBody(createEventSchema),
+    controller.create
+  );
+  router.put(
+    '/:id',
+    authenticate(authService),
+    requireRole('admin'),
+    validateParams(uuidParamSchema),
+    validateBody(updateEventSchema),
+    controller.update
+  );
+  router.delete(
+    '/:id',
+    authenticate(authService),
+    requireRole('admin'),
+    validateParams(uuidParamSchema),
+    controller.delete
+  );
 
   return router;
 }
@@ -25,12 +48,17 @@ export function createEventRouter(
  */
 export function createAdminEventRouter(
   eventService: EventService,
-  _authService: AuthService
+  authService: AuthService
 ): Router {
   const router = Router();
   const controller = new EventController(eventService);
 
-  router.get('/', controller.listAllForAdmin);
+  router.get(
+    '/',
+    authenticate(authService),
+    requireRole('admin'),
+    controller.listAllForAdmin
+  );
 
   return router;
 }

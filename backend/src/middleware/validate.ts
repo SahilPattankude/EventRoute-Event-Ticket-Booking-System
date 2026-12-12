@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { ZodError, ZodSchema } from 'zod';
+import { ZodError, ZodTypeAny } from 'zod';
 import { AppError } from '../utils/errors';
 
 function formatZodError(error: ZodError): string {
@@ -14,7 +14,7 @@ function formatZodError(error: ZodError): string {
 /**
  * Validates request body against a Zod schema and replaces req.body with parsed data.
  */
-export function validateBody<T>(schema: ZodSchema<T>) {
+export function validateBody(schema: ZodTypeAny) {
   return (req: Request, _res: Response, next: NextFunction): void => {
     const result = schema.safeParse(req.body);
     if (!result.success) {
@@ -29,7 +29,7 @@ export function validateBody<T>(schema: ZodSchema<T>) {
 /**
  * Validates route parameters against a Zod schema.
  */
-export function validateParams<T>(schema: ZodSchema<T>) {
+export function validateParams(schema: ZodTypeAny) {
   return (req: Request, _res: Response, next: NextFunction): void => {
     const result = schema.safeParse(req.params);
     if (!result.success) {
@@ -44,7 +44,7 @@ export function validateParams<T>(schema: ZodSchema<T>) {
 /**
  * Validates query parameters against a Zod schema and stores parsed values in res.locals.validatedQuery.
  */
-export function validateQuery<T>(schema: ZodSchema<T>) {
+export function validateQuery(schema: ZodTypeAny) {
   return (req: Request, res: Response, next: NextFunction): void => {
     const result = schema.safeParse(req.query);
     if (!result.success) {
