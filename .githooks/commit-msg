@@ -1,0 +1,19 @@
+#!/bin/sh
+# Enforce presence of at least one Co-authored-by trailer in commit messages.
+
+COMMIT_MSG_FILE="$1"
+
+if [ -z "$COMMIT_MSG_FILE" ] || [ ! -f "$COMMIT_MSG_FILE" ]; then
+  echo "Error: commit message file not provided." >&2
+  exit 1
+fi
+
+if ! tr -d '\r' < "$COMMIT_MSG_FILE" | grep -qE '^Co-authored-by:[[:space:]]+.+[[:space:]]+<[^<>]+>$'; then
+  echo "Error: Commit message must include a 'Co-authored-by: Name <email>' trailer." >&2
+  echo "Example:" >&2
+  echo "" >&2
+  echo "Co-authored-by: Antigravity <AI@users.noreply.github.com>" >&2
+  exit 1
+fi
+
+exit 0

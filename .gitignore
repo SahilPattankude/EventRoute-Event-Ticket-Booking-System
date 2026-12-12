@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build & coverage artifacts
+dist/
+build/
+coverage/
+
+# Environment variables (never commit real secrets)
+.env
+.env.local
+.env.*.local
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Git bundles
+*.bundle
