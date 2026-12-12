@@ -8,6 +8,7 @@ import { createAdminEventRouter, createEventRouter } from './routes/eventRoutes'
 import { AuthService } from './services/authService';
 import { BookingService } from './services/bookingService';
 import { EventService } from './services/eventService';
+import { AppError } from './utils/errors';
 
 export interface AppDependencies {
   corsOrigin?: string;
@@ -58,6 +59,10 @@ export function createApp(deps: AppDependencies = {}): Express {
   if (deps.bookingService && deps.authService) {
     app.use('/api/bookings', createBookingRouter(deps.bookingService, deps.authService));
   }
+
+  app.use((_req, _res, next) => {
+    next(new AppError(404, 'NOT_FOUND', 'Endpoint not found'));
+  });
 
   app.use(errorHandler);
 

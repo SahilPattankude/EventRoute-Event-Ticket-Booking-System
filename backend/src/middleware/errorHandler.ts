@@ -35,6 +35,21 @@ export function errorHandler(
     return;
   }
 
+  if (
+    typeof err === 'object' &&
+    err !== null &&
+    ((err as { status?: unknown }).status === 413 ||
+      (err as { type?: unknown }).type === 'entity.too.large')
+  ) {
+    res.status(413).json({
+      error: {
+        code: 'PAYLOAD_TOO_LARGE',
+        message: 'Request payload is too large',
+      },
+    });
+    return;
+  }
+
   res.status(500).json({
     error: {
       code: 'INTERNAL_SERVER_ERROR',
