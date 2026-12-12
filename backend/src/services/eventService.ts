@@ -3,7 +3,7 @@ import {
   IBookingRepository,
   IEventRepository,
 } from '../interfaces/repositories';
-import { Clock, Event, EventCategory } from '../types/domain';
+import { Clock, Event, EventCategory, EventSearchFilters } from '../types/domain';
 import { AppError } from '../utils/errors';
 
 export interface UpdateEventRequest {
@@ -80,5 +80,13 @@ export class EventService {
 
   async listAllEvents(): Promise<Event[]> {
     return this.eventRepo.findAll();
+  }
+
+  async listUpcomingEvents(): Promise<Event[]> {
+    throw new Error('Not implemented');
+  }
+
+  async searchUpcomingEvents(_filters: EventSearchFilters): Promise<Event[]> {
+    throw new Error('Not implemented');
   }
 }
