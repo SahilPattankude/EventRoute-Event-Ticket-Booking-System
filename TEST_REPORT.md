@@ -73,14 +73,13 @@ npm.cmd run test:coverage
 
 ---
 
-## Pending / Unexecuted Verification (Blocked on Environment Setup)
+## Verified Live Database & End-to-End Application Flows
 
-The following checks have **not** been executed yet because Docker Desktop / local PostgreSQL and Supabase `backend/.env` credentials are not yet configured on this machine:
+- **Supabase Session Pooler (`backend/src/database/pool.ts`):** Connected with strict TLS verification (`rejectUnauthorized: true` + `backend/certs/prod-ca-2021.crt`) and applied `001_initial_schema.sql` (`npm run migrate`), seeded admin (`npm run seed:admin`), and seeded demo events (`npm run seed:demo`).
+- **Live Browser End-to-End Walkthrough (`http://localhost:5173` → `http://localhost:5000`):** Verified user registration (normal role, Admin nav hidden), event listing & multi-filter search, ticket booking dialog with live INR total and seat decrement, `My Bookings` cancellation with seat restoration, Admin login, and Admin Dashboard event edit form; all 9 screenshots saved in `/screenshots`.
+
+## Pending / Unexecuted Verification
 
 1. **PostgreSQL Integration & Concurrency Suite (`backend/tests/integration/bookingSystem.integration.test.ts`)**:
-   - Tests implemented and TypeScript-checked (`npm run typecheck` and `npm run build` pass), covering RLS enforcement on all tables, Postgres unique/FK constraints (`23505`/`23503`), transaction rollback, **10 parallel bookings on competing connections for 5 seats (exact 5/5 split)**, and **5 parallel cancellations on competing connections (seats restored once)**.
-   - Requires `docker compose up -d` in `/backend` (or local PostgreSQL test DB) and `TEST_DATABASE_URL` in `backend/.env`.
-2. **Supabase Session Pooler Migration & Seed Scripts**:
-   - `npm run migrate`, `npm run seed:admin`, `npm run seed:demo` against Supabase Session Pooler.
-3. **Live Browser End-to-End Walkthrough & Screenshots (`/screenshots`)**:
-   - Manual verification of running backend (`:5000`) + frontend (`:5173`) and capturing the 9 screenshots listed in `screenshots/README.md`.
+   - Implemented and TypeScript-checked (`npm run typecheck` and `npm run build` pass), covering RLS enforcement on all tables, Postgres unique/FK constraints (`23505`/`23503`), transaction rollback, **10 parallel bookings on competing connections for 5 seats (exact 5/5 split)**, and **5 parallel cancellations on competing connections (seats restored once)**.
+   - **Pending execution:** Requires Docker Desktop (`docker compose up -d` in `/backend`) or a dedicated local PostgreSQL test database configured via `TEST_DATABASE_URL` in `backend/.env` (never run against Supabase).

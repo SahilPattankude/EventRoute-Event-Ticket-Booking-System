@@ -240,19 +240,38 @@ All errors return uniform JSON:
 3. **Preserving Booking History on Delete (`409 EVENT_HAS_BOOKINGS`):** Events with confirmed or cancelled bookings cannot be deleted (`ON DELETE RESTRICT` + explicit service check), preserving financial and user history.
 4. **Admin Past-Event Visibility:** Added protected `GET /api/admin/events` so admins can inspect past and upcoming events without altering `GET /api/events` upcoming-only behavior.
 5. **JWT Storage Trade-off (`localStorage`):** Tokens are stored in React state and `localStorage` for refresh persistence (XSS-sensitive if third-party scripts existed; no `dangerouslySetInnerHTML` is used, `helmet` is enabled, and backend JWT signature + role checks enforce all authorization). Production hardening could migrate tokens to `HttpOnly; Secure; SameSite=Strict` cookies with CSRF protection.
-6. **Integration Suite & Screenshot Status:** Docker/local PostgreSQL and Supabase `.env` credentials are not yet configured in this workspace; therefore live PostgreSQL integration execution and application screenshots are documented as pending in [TEST_REPORT.md](TEST_REPORT.md) and [screenshots/README.md](screenshots/README.md).
+6. **Integration Suite Status:** Supabase Session Pooler connection, `001_initial_schema.sql` migration, admin/demo seeds, and full live browser workflows (including all 9 screenshots) are verified. Automated execution of [backend/tests/integration/bookingSystem.integration.test.ts](backend/tests/integration/bookingSystem.integration.test.ts) remains pending local Docker Desktop / local PostgreSQL installation (see [TEST_REPORT.md](TEST_REPORT.md)).
 
 ---
 
 ## Screenshots
 
-Pending capture after `backend/.env` is configured and demo events are seeded (`npm run seed:demo`). See [screenshots/README.md](screenshots/README.md) for the full capture checklist.
+All screenshots below were captured from the live running application (`http://localhost:5173` → `http://localhost:5000` → Supabase PostgreSQL with `npm run seed:demo`).
+
+### Authentication (`Login` & `Register`)
+![Login page](screenshots/01-login.png)
+![Registration page](screenshots/02-register.png)
+
+### Events Dashboard & Search Filtering
+![Upcoming Events dashboard](screenshots/03-events-dashboard.png)
+![Filtered event search](screenshots/04-search-and-filters.png)
+
+### Booking Dialog & My Bookings
+![Booking confirmation dialog with live INR total](screenshots/05-booking-dialog.png)
+![My Bookings with confirmed and cancelled status badges](screenshots/06-my-bookings.png)
+
+### Admin Dashboard & Event Editing
+![Admin Dashboard](screenshots/07-admin-dashboard.png)
+![Admin Create and Edit Event](screenshots/08-admin-create-edit-event.png)
+
+### Mobile Responsive Layout (`390px` viewport)
+![Mobile layout](screenshots/09-mobile-layout.png)
 
 ---
 
 ## Submission Instructions (Git Bundle)
 
-Once all pending manual deliverables (`.env`-verified integration run, `/screenshots`, complete `/prompts` history export, and your personal reflection below) are committed:
+Once any remaining manual items (local Docker PostgreSQL integration run if desired, complete `/prompts` session export, and your personal reflection below) are committed:
 
 ```bash
 git bundle create <your-full-name>.bundle --all
