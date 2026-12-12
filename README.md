@@ -163,8 +163,8 @@ npm run build               # tsc -b && vite build
 ```
 
 ### Observed Coverage Summary (Latest Executed Run)
-- **Backend Unit & API (`17 suites, 60 tests passed`):** `95.36%` Statements | `83.57%` Branches | `98.37%` Functions | `95.44%` Lines. *(Backend PostgreSQL integration suite execution is pending Docker/local Postgres setup; see [TEST_REPORT.md](TEST_REPORT.md).)*
-- **Frontend Component & Routing (`7 files, 19 tests passed`):** `92.61%` Statements | `80.53%` Branches | `81.05%` Functions | `92.61%` Lines.
+- **Backend Unit & API (`17 suites, 61 tests passed`):** `95.02%` Statements | `81.86%` Branches | `97.61%` Functions | `95.10%` Lines. *(Backend PostgreSQL integration suite execution is pending Docker/local Postgres setup; see [TEST_REPORT.md](TEST_REPORT.md).)*
+- **Frontend Component & Routing (`7 files, 19 tests passed`):** `92.68%` Statements | `80.36%` Branches | `81.25%` Functions | `92.68%` Lines.
 
 ---
 

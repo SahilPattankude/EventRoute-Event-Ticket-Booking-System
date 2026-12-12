@@ -538,8 +538,8 @@ export function AdminDashboardPage() {
                       key={event.id}
                       className="rounded-2xl border border-[#E8DFC8] bg-white p-5 shadow-[0_1px_2px_rgba(16,59,71,0.04),0_8px_20px_rgba(16,59,71,0.05)]"
                     >
-                      <div className="flex flex-wrap items-start justify-between gap-4">
-                        <div className="space-y-1.5">
+                      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                        <div className="min-w-0 flex-1 space-y-1.5">
                           <div className="flex flex-wrap items-center gap-2">
                             <span
                               className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${categoryMeta.badgeClass}`}
@@ -568,7 +568,7 @@ export function AdminDashboardPage() {
                           </div>
                         </div>
 
-                        <div className="text-right">
+                        <div className="shrink-0 sm:text-right">
                           <p className="font-display text-lg font-semibold text-[#103B47]">
                             {formatInrFromPaise(event.ticketPrice)}
                           </p>
