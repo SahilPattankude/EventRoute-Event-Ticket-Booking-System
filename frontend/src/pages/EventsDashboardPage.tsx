@@ -325,7 +325,7 @@ export function EventsDashboardPage({
             <button
               type="button"
               onClick={loadUpcoming}
-              className="rounded-lg bg-[#B8593E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#97462F]"
+              className="rounded-lg bg-[#B8593E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#97462F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8593E]"
             >
               Retry
             </button>
@@ -361,7 +361,7 @@ export function EventsDashboardPage({
             <button
               type="button"
               onClick={handleClearFilters}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[#D9CFB8] bg-white px-4 py-2 text-sm font-medium text-[#103B47] hover:bg-[#F5EFE0]"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[#D9CFB8] bg-white px-4 py-2 text-sm font-medium text-[#103B47] hover:bg-[#F5EFE0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
             >
               Reset filters
             </button>

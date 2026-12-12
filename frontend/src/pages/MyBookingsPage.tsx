@@ -139,7 +139,7 @@ export function MyBookingsPage() {
             <button
               type="button"
               onClick={() => void loadBookings()}
-              className="rounded-lg bg-[#B8593E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#97462F]"
+              className="rounded-lg bg-[#B8593E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#97462F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8593E]"
             >
               Try Again
             </button>

@@ -322,7 +322,7 @@ export function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="text-xs font-semibold text-[#1D5A6C] hover:text-[#103B47]"
+                    className="rounded px-1.5 py-0.5 text-xs font-semibold text-[#1D5A6C] hover:text-[#103B47] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                   >
                     Cancel edit
                   </button>
@@ -511,7 +511,7 @@ export function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={() => void loadEvents()}
-                  className="rounded-lg bg-[#B8593E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#97462F]"
+                  className="rounded-lg bg-[#B8593E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#97462F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8593E]"
                 >
                   Retry
                 </button>
@@ -681,7 +681,7 @@ export function AdminDashboardPage() {
                 type="button"
                 onClick={() => !isDeleting && setEventToDelete(null)}
                 aria-label="Close dialog"
-                className="rounded-lg p-1.5 text-[#6B6B6B] hover:bg-[#F2ECD9] hover:text-[#103B47]"
+                className="rounded-lg p-1.5 text-[#6B6B6B] hover:bg-[#F2ECD9] hover:text-[#103B47] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -702,7 +702,7 @@ export function AdminDashboardPage() {
                 autoFocus
                 onClick={() => !isDeleting && setEventToDelete(null)}
                 disabled={isDeleting}
-                className="rounded-lg border border-[#D9CFB8] bg-white px-4 py-2 text-sm font-medium text-[#103B47] hover:bg-[#F5EFE0] disabled:opacity-60"
+                className="rounded-lg border border-[#D9CFB8] bg-white px-4 py-2 text-sm font-medium text-[#103B47] hover:bg-[#F5EFE0] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
               >
                 Cancel
               </button>
@@ -710,7 +710,7 @@ export function AdminDashboardPage() {
                 type="button"
                 onClick={() => void handleConfirmDelete()}
                 disabled={isDeleting}
-                className="rounded-lg bg-[#B8593E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#97462F] disabled:opacity-60"
+                className="rounded-lg bg-[#B8593E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#97462F] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8593E]"
               >
                 {isDeleting ? 'Deleting...' : 'Confirm Delete'}
               </button>
