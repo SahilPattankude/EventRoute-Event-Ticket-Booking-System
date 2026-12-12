@@ -3,12 +3,15 @@ import express, { Express, Request, Response } from 'express';
 import helmet from 'helmet';
 import { errorHandler } from './middleware/errorHandler';
 import { createAuthRouter, LoginRateLimitOptions } from './routes/authRoutes';
+import { createAdminEventRouter, createEventRouter } from './routes/eventRoutes';
 import { AuthService } from './services/authService';
+import { EventService } from './services/eventService';
 
 export interface AppDependencies {
   corsOrigin?: string;
   loginRateLimit?: LoginRateLimitOptions;
   authService?: AuthService;
+  eventService?: EventService;
 }
 
 /**
@@ -31,6 +34,14 @@ export function createApp(deps: AppDependencies = {}): Express {
 
   if (deps.authService) {
     app.use('/api/auth', createAuthRouter(deps.authService, deps.loginRateLimit));
+  }
+
+  if (deps.eventService && deps.authService) {
+    app.use('/api/events', createEventRouter(deps.eventService, deps.authService));
+    app.use(
+      '/api/admin/events',
+      createAdminEventRouter(deps.eventService, deps.authService)
+    );
   }
 
   app.use(errorHandler);
