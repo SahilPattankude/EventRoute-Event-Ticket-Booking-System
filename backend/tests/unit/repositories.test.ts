@@ -159,8 +159,8 @@ describe('PostgreSQL Repositories', () => {
       });
 
       const [sql, params] = queryMock.mock.calls[0] as [string, unknown[]];
-      expect(sql).toMatch(/name ILIKE \$2 ESCAPE '\\\\'/i);
-      expect(sql).toMatch(/venue ILIKE \$3 ESCAPE '\\\\'/i);
+      expect(sql).toMatch(/name ILIKE \$2 ESCAPE '\\'/i);
+      expect(sql).toMatch(/venue ILIKE \$3 ESCAPE '\\'/i);
       expect(params).toContain('%50\\%\\_off\\\\vip%');
       expect(params).toContain('%Hall\\_A\\%%');
     });

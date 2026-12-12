@@ -15,3 +15,10 @@ export function isPgErrorCode(error: unknown, expectedCode: string): boolean {
   const pgErr = error as { code?: unknown };
   return pgErr.code === expectedCode;
 }
+
+/**
+ * Escapes PostgreSQL LIKE/ILIKE wildcard characters (%, _, and \).
+ */
+export function escapeLikePattern(value: string): string {
+  return value.replace(/[\\%_]/g, '\\$&');
+}

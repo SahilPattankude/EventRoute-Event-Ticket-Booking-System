@@ -6,7 +6,7 @@ import {
 } from '../interfaces/repositories';
 import { Event, EventCategory, EventSearchFilters } from '../types/domain';
 import { AppError } from '../utils/errors';
-import { isPgErrorCode } from '../utils/pgHelpers';
+import { escapeLikePattern, isPgErrorCode } from '../utils/pgHelpers';
 
 interface EventRow {
   id: string;
@@ -124,12 +124,12 @@ export class PgEventRepository implements IEventRepository {
     const params: unknown[] = [now];
 
     if (filters.q) {
-      params.push(`%${filters.q.trim()}%`);
-      conditions.push(`name ILIKE $${params.length}`);
+      params.push(`%${escapeLikePattern(filters.q.trim())}%`);
+      conditions.push(`name ILIKE $${params.length} ESCAPE '\\'`);
     }
     if (filters.venue) {
-      params.push(`%${filters.venue.trim()}%`);
-      conditions.push(`venue ILIKE $${params.length}`);
+      params.push(`%${escapeLikePattern(filters.venue.trim())}%`);
+      conditions.push(`venue ILIKE $${params.length} ESCAPE '\\'`);
     }
     if (filters.category) {
       params.push(filters.category);
