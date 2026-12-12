@@ -5,12 +5,9 @@ This directory preserves the unedited AI conversations used during planning, imp
 ## Included Files
 
 - `assessment_prompt.md`: Verbatim copy of the original assessment specification prompt.
+- `antigravity_session.jsonl`: Raw Antigravity conversation transcript in `.jsonl` format with credentials (`JWT_SECRET`, `ADMIN_PASSWORD`, `DATABASE_URL`) and local user/project file paths redacted (`[REDACTED_CREDENTIAL]`, `<USER_HOME>`, `<PROJECT_ROOT>`).
 
-## Pending Manual Additions Before Submission
+## Notes Before Submission
 
-Before submitting this repository or creating the final Git bundle:
-
-1. **Antigravity Session Export**: Export or copy the complete, unedited Antigravity conversation transcript (after this conversation finishes) into this folder (e.g. `prompts/antigravity_session.jsonl` or `.md`), redacting any sensitive local paths or credentials if present.
-2. **Prior Planning Conversations (if any)**: If ChatGPT, Claude, or any other AI tool was used before starting this repository, export or paste the complete verbatim conversation into a file named after the tool (e.g. `prompts/chatgpt_planning.md` or `prompts/claude_planning.md`).
-
-> Do not summarize, rewrite, or fabricate AI chat logs.
+- If you also used external AI sessions (e.g., ChatGPT or Claude) prior to starting this repository, add their complete, unedited exports to this directory as well (redacting only credentials and personal information).
+- Because `antigravity_session.jsonl` is captured before the final turn completes, any messages exchanged after that export commit are not included unless re-exported.
