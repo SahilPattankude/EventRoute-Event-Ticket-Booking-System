@@ -115,7 +115,58 @@ export class BookingService {
     return this.bookingRepo.findByUserIdWithEvent(userId);
   }
 
-  async cancelBooking(_userId: string, _bookingId: string): Promise<Booking> {
-    throw new Error('Not implemented');
+  async cancelBooking(userId: string, bookingId: string): Promise<Booking> {
+    return this.txManager.runInTransaction(async (tx) => {
+      const booking = await this.bookingRepo.findByIdForUpdate(bookingId, tx);
+      if (!booking) {
+        throw new AppError(404, 'BOOKING_NOT_FOUND', 'Booking not found');
+      }
+
+      if (booking.userId !== userId) {
+        throw new AppError(
+          403,
+          'FORBIDDEN',
+          'You can only cancel your own bookings'
+        );
+      }
+
+      if (booking.status === 'cancelled') {
+        throw new AppError(
+          409,
+          'BOOKING_ALREADY_CANCELLED',
+          'Booking has already been cancelled'
+        );
+      }
+
+      const event = await this.eventRepo.findByIdForUpdate(booking.eventId, tx);
+      if (!event) {
+        throw new AppError(404, 'EVENT_NOT_FOUND', 'Event not found');
+      }
+
+      const now = this.clock.now();
+      if (event.startsAt.getTime() <= now.getTime()) {
+        throw new AppError(
+          400,
+          'EVENT_ALREADY_STARTED',
+          'Cannot cancel booking for an event that has already started'
+        );
+      }
+
+      const cancelled = await this.bookingRepo.cancelIfConfirmed(
+        bookingId,
+        now,
+        tx
+      );
+      if (!cancelled) {
+        throw new AppError(
+          409,
+          'BOOKING_ALREADY_CANCELLED',
+          'Booking has already been cancelled'
+        );
+      }
+
+      await this.eventRepo.incrementSeats(booking.eventId, booking.tickets, now, tx);
+      return cancelled;
+    });
   }
 }

@@ -56,7 +56,18 @@ export class BookingController {
     }
   };
 
-  cancel = async (_req: Request, _res: Response, next: NextFunction): Promise<void> => {
-    next(new Error('Not implemented'));
+  cancel = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      if (!req.user) {
+        throw new AppError(401, 'UNAUTHORIZED', 'Authentication required');
+      }
+      const cancelled = await this.bookingService.cancelBooking(
+        req.user.userId,
+        String(req.params.id)
+      );
+      res.status(200).json(cancelled);
+    } catch (error) {
+      next(error);
+    }
   };
 }
