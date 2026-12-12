@@ -76,9 +76,9 @@ describe('Events Dashboard, Filters & Navbar', () => {
     const bookButtons = screen.getAllByRole('button', { name: /book/i });
     expect(bookButtons[0]).toBeEnabled();
     expect(bookButtons[1]).toBeDisabled();
-    expect(screen.getByText(/sold out/i)).toBeInTheDocument();
+    expect(screen.getByText(/^sold out$/i)).toBeInTheDocument();
     expect(bookButtons[2]).toBeDisabled();
-    expect(screen.getByText(/event started/i)).toBeInTheDocument();
+    expect(screen.getByText(/^event started$/i)).toBeInTheDocument();
   });
 
   it('converts rupee filters to paise when searching and clears filters to show all upcoming events', async () => {
