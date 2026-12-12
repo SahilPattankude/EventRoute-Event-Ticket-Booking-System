@@ -1,3 +1,4 @@
+import bcrypt from 'bcrypt';
 import { IPasswordHasher } from '../interfaces/auth';
 
 /**
@@ -6,12 +7,11 @@ import { IPasswordHasher } from '../interfaces/auth';
 export class BcryptPasswordHasher implements IPasswordHasher {
   constructor(private readonly saltRounds = 10) {}
 
-  async hash(_plainText: string): Promise<string> {
-    void this.saltRounds;
-    throw new Error('Not implemented');
+  async hash(plainText: string): Promise<string> {
+    return bcrypt.hash(plainText, this.saltRounds);
   }
 
-  async compare(_plainText: string, _hash: string): Promise<boolean> {
-    throw new Error('Not implemented');
+  async compare(plainText: string, hash: string): Promise<boolean> {
+    return bcrypt.compare(plainText, hash);
   }
 }
