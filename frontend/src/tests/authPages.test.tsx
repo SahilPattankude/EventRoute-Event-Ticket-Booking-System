@@ -48,12 +48,12 @@ describe('Frontend Authentication, Validation & Route Protection', () => {
     expect(await screen.findByText(/valid email/i)).toBeInTheDocument();
 
     await user.type(screen.getByLabelText(/email/i), 'alice@example.com');
-    await user.type(screen.getByLabelText(/password/i), 'WrongPass1');
+    await user.type(screen.getByLabelText(/^password$/i), 'WrongPass1');
     await user.click(screen.getByRole('button', { name: /sign in/i }));
     expect(await screen.findByRole('alert')).toHaveTextContent(/invalid email or password/i);
 
-    await user.clear(screen.getByLabelText(/password/i));
-    await user.type(screen.getByLabelText(/password/i), 'Password123!');
+    await user.clear(screen.getByLabelText(/^password$/i));
+    await user.type(screen.getByLabelText(/^password$/i), 'Password123!');
     await user.click(screen.getByRole('button', { name: /sign in/i }));
 
     await waitFor(() => {
