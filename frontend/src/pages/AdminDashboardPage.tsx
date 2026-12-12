@@ -182,7 +182,19 @@ export function AdminDashboardPage() {
     setIsSubmittingForm(true);
     try {
       if (editingEventId) {
-        await api.updateEvent(editingEventId, payload);
+        const originalEvent = events.find((item) => item.id === editingEventId);
+        const updatePayload: Partial<EventMutationPayload> = {
+          code: payload.code,
+          name: payload.name,
+          venue: payload.venue,
+          category: payload.category,
+          startsAt: payload.startsAt,
+          ticketPrice: payload.ticketPrice,
+          ...(originalEvent && payload.seatsAvailable === originalEvent.seatsAvailable
+            ? {}
+            : { seatsAvailable: payload.seatsAvailable }),
+        };
+        await api.updateEvent(editingEventId, updatePayload);
         setFeedbackMessage(`Updated "${payload.name}" (${payload.code}).`);
       } else {
         await api.createEvent(payload);
