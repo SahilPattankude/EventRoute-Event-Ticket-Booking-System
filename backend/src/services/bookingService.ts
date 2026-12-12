@@ -111,7 +111,7 @@ export class BookingService {
     return updated;
   }
 
-  async getMyBookings(_userId: string): Promise<BookingWithEvent[]> {
-    throw new Error('Not implemented');
+  async getMyBookings(userId: string): Promise<BookingWithEvent[]> {
+    return this.bookingRepo.findByUserIdWithEvent(userId);
   }
 }

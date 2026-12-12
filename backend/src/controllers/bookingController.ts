@@ -41,10 +41,18 @@ export class BookingController {
   };
 
   myBookings = async (
-    _req: Request,
-    _res: Response,
+    req: Request,
+    res: Response,
     next: NextFunction
   ): Promise<void> => {
-    next(new Error('Not implemented'));
+    try {
+      if (!req.user) {
+        throw new AppError(401, 'UNAUTHORIZED', 'Authentication required');
+      }
+      const bookings = await this.bookingService.getMyBookings(req.user.userId);
+      res.status(200).json(bookings);
+    } catch (error) {
+      next(error);
+    }
   };
 }
