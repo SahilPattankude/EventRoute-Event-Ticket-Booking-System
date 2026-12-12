@@ -1,6 +1,6 @@
 import { ITransactionManager } from '../interfaces/database';
 import { IBookingRepository, IEventRepository } from '../interfaces/repositories';
-import { Booking, Clock } from '../types/domain';
+import { Booking, Clock, Event } from '../types/domain';
 import { AppError } from '../utils/errors';
 import { ticketsCountSchema } from '../validators/bookingValidators';
 
@@ -82,5 +82,9 @@ export class BookingService {
         tx
       );
     });
+  }
+
+  async addSeats(_eventId: string, _seatsInput: unknown): Promise<Event> {
+    throw new Error('Not implemented');
   }
 }

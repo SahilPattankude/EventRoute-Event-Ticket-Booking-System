@@ -64,6 +64,13 @@ export function createEventRouter(
       validateParams(uuidParamSchema),
       bookingController.book
     );
+    router.post(
+      '/:id/add-seats',
+      authenticate(authService),
+      requireRole('admin'),
+      validateParams(uuidParamSchema),
+      bookingController.addSeats
+    );
   }
 
   return router;
