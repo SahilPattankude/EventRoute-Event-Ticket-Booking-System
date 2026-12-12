@@ -129,16 +129,21 @@ npm run seed:demo     # Idempotently creates sample upcoming events (refuses NOD
 
 ### 7. Start Development Servers
 
-- **Backend API (`http://localhost:5000`):**
+- **Single command from repository root (runs both backend & frontend):**
   ```bash
-  cd backend
   npm run dev
   ```
-- **Frontend SPA (`http://localhost:5173`, proxies `/api` to `:5000`):**
-  ```bash
-  cd frontend
-  npm run dev
-  ```
+- **Or start separately:**
+  - **Backend API (`http://localhost:5000`):**
+    ```bash
+    cd backend
+    npm run dev
+    ```
+  - **Frontend SPA (`http://localhost:5173`, proxies `/api` to `:5000`):**
+    ```bash
+    cd frontend
+    npm run dev
+    ```
 
 ### 8. Deploying to Vercel (Monorepo: Backend + Frontend Projects)
 

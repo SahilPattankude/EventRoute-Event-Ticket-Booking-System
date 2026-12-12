@@ -1,0 +1,9 @@
+{
+  "name": "event-ticket-booking-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Root convenience runner for EventRoute backend and frontend dev servers",
+  "scripts": {
+    "dev": "node scripts/dev.mjs"
+  }
+}
