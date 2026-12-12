@@ -55,4 +55,8 @@ export class BookingController {
       next(error);
     }
   };
+
+  cancel = async (_req: Request, _res: Response, next: NextFunction): Promise<void> => {
+    next(new Error('Not implemented'));
+  };
 }
