@@ -15,45 +15,72 @@ export class BookingService {
     private readonly clock: Clock
   ) {}
 
+  /**
+   * Books tickets atomically inside a transaction with row-level locking and exact error precedence.
+   */
   async bookTickets(
-    _userId: string,
+    userId: string,
     eventId: string,
     ticketsInput: unknown
   ): Promise<Booking> {
-    const event = await this.eventRepo.findById(eventId);
-    if (!event) {
-      throw new AppError(404, 'EVENT_NOT_FOUND', 'Event not found');
-    }
+    return this.txManager.runInTransaction(async (tx) => {
+      const event = await this.eventRepo.findByIdForUpdate(eventId, tx);
+      if (!event) {
+        throw new AppError(404, 'EVENT_NOT_FOUND', 'Event not found');
+      }
 
-    const now = this.clock.now();
-    if (event.startsAt.getTime() <= now.getTime()) {
-      throw new AppError(
-        400,
-        'EVENT_ALREADY_STARTED',
-        'Cannot book tickets for an event that has already started'
+      const now = this.clock.now();
+      if (event.startsAt.getTime() <= now.getTime()) {
+        throw new AppError(
+          400,
+          'EVENT_ALREADY_STARTED',
+          'Cannot book tickets for an event that has already started'
+        );
+      }
+
+      const parsedTickets = ticketsCountSchema.safeParse(ticketsInput);
+      if (!parsedTickets.success) {
+        throw new AppError(
+          400,
+          'INVALID_TICKET_COUNT',
+          'Tickets must be a whole number of at least 1'
+        );
+      }
+
+      const tickets = parsedTickets.data;
+      if (tickets > event.seatsAvailable) {
+        throw new AppError(
+          400,
+          'INSUFFICIENT_SEATS',
+          'Requested tickets exceed available seats'
+        );
+      }
+
+      const decremented = await this.eventRepo.decrementSeatsIfAvailable(
+        eventId,
+        tickets,
+        now,
+        tx
       );
-    }
+      if (!decremented) {
+        throw new AppError(
+          400,
+          'INSUFFICIENT_SEATS',
+          'Requested tickets exceed available seats'
+        );
+      }
 
-    const parsedTickets = ticketsCountSchema.safeParse(ticketsInput);
-    if (!parsedTickets.success) {
-      throw new AppError(
-        400,
-        'INVALID_TICKET_COUNT',
-        'Tickets must be a whole number of at least 1'
+      const totalPrice = event.ticketPrice * tickets;
+      return this.bookingRepo.create(
+        {
+          userId,
+          eventId,
+          tickets,
+          totalPrice,
+          bookedAt: now,
+        },
+        tx
       );
-    }
-
-    const tickets = parsedTickets.data;
-    if (tickets > event.seatsAvailable) {
-      throw new AppError(
-        400,
-        'INSUFFICIENT_SEATS',
-        'Requested tickets exceed available seats'
-      );
-    }
-
-    void this.bookingRepo;
-    void this.txManager;
-    throw new Error('Not implemented');
+    });
   }
 }
