@@ -39,4 +39,12 @@ export class BookingController {
       next(error);
     }
   };
+
+  myBookings = async (
+    _req: Request,
+    _res: Response,
+    next: NextFunction
+  ): Promise<void> => {
+    next(new Error('Not implemented'));
+  };
 }

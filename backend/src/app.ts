@@ -3,6 +3,7 @@ import express, { Express, Request, Response } from 'express';
 import helmet from 'helmet';
 import { errorHandler } from './middleware/errorHandler';
 import { createAuthRouter, LoginRateLimitOptions } from './routes/authRoutes';
+import { createBookingRouter } from './routes/bookingRoutes';
 import { createAdminEventRouter, createEventRouter } from './routes/eventRoutes';
 import { AuthService } from './services/authService';
 import { BookingService } from './services/bookingService';
@@ -47,6 +48,10 @@ export function createApp(deps: AppDependencies = {}): Express {
       '/api/admin/events',
       createAdminEventRouter(deps.eventService, deps.authService)
     );
+  }
+
+  if (deps.bookingService && deps.authService) {
+    app.use('/api/bookings', createBookingRouter(deps.bookingService, deps.authService));
   }
 
   app.use(errorHandler);
