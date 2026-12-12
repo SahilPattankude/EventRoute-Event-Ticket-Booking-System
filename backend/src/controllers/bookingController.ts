@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { BookingService } from '../services/bookingService';
+import { AppError } from '../utils/errors';
 
 /**
  * HTTP controller for booking, cancellation, and seat management endpoints.
@@ -7,8 +8,19 @@ import { BookingService } from '../services/bookingService';
 export class BookingController {
   constructor(private readonly bookingService: BookingService) {}
 
-  book = async (_req: Request, _res: Response, next: NextFunction): Promise<void> => {
-    void this.bookingService;
-    next(new Error('Not implemented'));
+  book = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      if (!req.user) {
+        throw new AppError(401, 'UNAUTHORIZED', 'Authentication required');
+      }
+      const booking = await this.bookingService.bookTickets(
+        req.user.userId,
+        String(req.params.id),
+        req.body?.tickets
+      );
+      res.status(201).json(booking);
+    } catch (error) {
+      next(error);
+    }
   };
 }
