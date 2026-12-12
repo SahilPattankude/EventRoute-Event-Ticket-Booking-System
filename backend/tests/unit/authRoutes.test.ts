@@ -17,7 +17,7 @@ describe('Auth REST Endpoints', () => {
       new FakeClock()
     );
     const app = createApp({
-      corsOrigin: 'http://localhost:5173',
+      corsOrigin: 'http://localhost:3000',
       loginRateLimit: { windowMs: 60_000, max: loginMax },
       authService,
     });
@@ -29,7 +29,7 @@ describe('Auth REST Endpoints', () => {
 
     const response = await request(app)
       .post('/api/auth/register')
-      .set('Origin', 'http://localhost:5173')
+      .set('Origin', 'http://localhost:3000')
       .send({
         name: 'Jane Doe',
         email: 'jane@example.com',
@@ -38,7 +38,7 @@ describe('Auth REST Endpoints', () => {
       });
 
     expect(response.status).toBe(201);
-    expect(response.headers['access-control-allow-origin']).toBe('http://localhost:5173');
+    expect(response.headers['access-control-allow-origin']).toBe('http://localhost:3000');
     expect(response.body.token).toEqual(expect.any(String));
     expect(response.body.user).toEqual({
       id: expect.any(String),

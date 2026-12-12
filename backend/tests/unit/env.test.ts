@@ -15,7 +15,7 @@ describe('Environment Configuration & Safety Guards', () => {
       expect(config.databaseUrl).toBe(validEnv.DATABASE_URL);
       expect(config.jwtSecret).toBe(validEnv.JWT_SECRET);
       expect(config.jwtExpiresIn).toBe('24h');
-      expect(config.corsOrigin).toBe('http://localhost:5173');
+      expect(config.corsOrigin).toBe('http://localhost:3000');
     });
 
     it('rejects missing DATABASE_URL', () => {

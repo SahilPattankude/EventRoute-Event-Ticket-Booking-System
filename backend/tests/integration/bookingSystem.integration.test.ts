@@ -40,7 +40,7 @@ function buildAppForPool(pool: Pool) {
 
   return {
     app: createApp({
-      corsOrigin: 'http://localhost:5173',
+      corsOrigin: 'http://localhost:3000',
       loginRateLimit: { windowMs: 60_000, max: 100 },
       authService,
       eventService,

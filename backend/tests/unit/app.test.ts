@@ -13,7 +13,7 @@ describe('Express Application Health & Security Baseline', () => {
 
   it('supports comma-separated CORS_ORIGIN values for multi-environment Vercel deployment', async () => {
     const app = createApp({
-      corsOrigin: 'http://localhost:5173, https://eventroute.vercel.app',
+      corsOrigin: 'http://localhost:3000, https://eventroute.vercel.app',
     });
 
     const allowed = await request(app)

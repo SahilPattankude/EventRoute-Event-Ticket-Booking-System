@@ -101,7 +101,7 @@ JWT_SECRET=<minimum-32-character-random-secret>
 JWT_EXPIRES_IN=24h
 ADMIN_EMAIL=admin@example.com
 ADMIN_PASSWORD=<strong-password-min-8-chars>
-CORS_ORIGIN=http://localhost:5173
+CORS_ORIGIN=http://localhost:3000
 ```
 
 Startup validation (`src/config/env.ts`) rejects missing variables and any `JWT_SECRET` shorter than 32 characters.
@@ -139,7 +139,7 @@ npm run seed:demo     # Idempotently creates sample upcoming events (refuses NOD
     cd backend
     npm run dev
     ```
-  - **Frontend SPA (`http://localhost:5173`, proxies `/api` to `:5000`):**
+  - **Frontend SPA (`http://localhost:3000`, proxies `/api` to `:5000`):**
     ```bash
     cd frontend
     npm run dev
@@ -151,7 +151,7 @@ Create two Vercel projects pointing to the same Git repository:
 
 1. **Backend Project (`Root Directory: backend`)**
    - Uses [backend/api/index.ts](backend/api/index.ts) and [backend/vercel.json](backend/vercel.json) to serve Express endpoints serverlessly.
-   - Set Environment Variables in Vercel: `NODE_ENV=production`, `DATABASE_URL` (Supabase Session Pooler port `5432`), `DATABASE_SSL_CA` (paste contents of `prod-ca-2021.crt` with `\n` or multiline PEM), `JWT_SECRET` (32+ chars), `JWT_EXPIRES_IN=24h`, and `CORS_ORIGIN` (comma-separated allowed origins, e.g. `https://<frontend>.vercel.app,http://localhost:5173`).
+   - Set Environment Variables in Vercel: `NODE_ENV=production`, `DATABASE_URL` (Supabase Session Pooler port `5432`), `DATABASE_SSL_CA` (paste contents of `prod-ca-2021.crt` with `\n` or multiline PEM), `JWT_SECRET` (32+ chars), `JWT_EXPIRES_IN=24h`, and `CORS_ORIGIN` (comma-separated allowed origins, e.g. `https://<frontend>.vercel.app,http://localhost:3000`).
 2. **Frontend Project (`Root Directory: frontend`)**
    - Uses [frontend/vercel.json](frontend/vercel.json) SPA rewrites so client routes (`/login`, `/bookings`, `/admin`) work on page refresh.
    - Set `VITE_API_BASE_URL=https://<your-backend-project>.vercel.app` before deploying.

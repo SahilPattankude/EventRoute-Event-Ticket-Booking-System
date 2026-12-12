@@ -23,7 +23,7 @@ export interface AppDependencies {
 export function createApp(deps: AppDependencies = {}): Express {
   const app = express();
 
-  const allowedOrigins = (deps.corsOrigin ?? 'http://localhost:5173')
+  const allowedOrigins = (deps.corsOrigin ?? 'http://localhost:3000')
     .split(',')
     .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);

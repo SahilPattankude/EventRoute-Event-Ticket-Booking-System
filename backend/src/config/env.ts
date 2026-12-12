@@ -32,7 +32,7 @@ const envSchema = z.object({
   JWT_EXPIRES_IN: z.string().trim().min(1).default('24h'),
   ADMIN_EMAIL: z.string().trim().optional(),
   ADMIN_PASSWORD: z.string().optional(),
-  CORS_ORIGIN: z.string().trim().min(1).default('http://localhost:5173'),
+  CORS_ORIGIN: z.string().trim().min(1).default('http://localhost:3000'),
 });
 
 const ALLOWED_LOCAL_TEST_HOSTS = new Set([
