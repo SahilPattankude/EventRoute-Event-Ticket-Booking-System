@@ -4,6 +4,7 @@ import {
   IEventRepository,
 } from '../interfaces/repositories';
 import { Clock, Event, EventCategory } from '../types/domain';
+import { AppError } from '../utils/errors';
 
 export interface UpdateEventRequest {
   code?: string;
@@ -25,22 +26,59 @@ export class EventService {
     private readonly clock: Clock
   ) {}
 
-  async createEvent(_input: CreateEventInput): Promise<Event> {
-    void this.eventRepo;
-    void this.bookingRepo;
-    void this.clock;
-    throw new Error('Not implemented');
+  async createEvent(input: CreateEventInput): Promise<Event> {
+    const existing = await this.eventRepo.findByCode(input.code);
+    if (existing) {
+      throw new AppError(409, 'EVENT_CODE_TAKEN', 'Event code already exists');
+    }
+    return this.eventRepo.create(input);
   }
 
-  async updateEvent(_id: string, _input: UpdateEventRequest): Promise<Event> {
-    throw new Error('Not implemented');
+  async updateEvent(id: string, input: UpdateEventRequest): Promise<Event> {
+    const existing = await this.eventRepo.findById(id);
+    if (!existing) {
+      throw new AppError(404, 'EVENT_NOT_FOUND', 'Event not found');
+    }
+
+    if (input.code !== undefined) {
+      const withCode = await this.eventRepo.findByCode(input.code);
+      if (withCode && withCode.id !== id) {
+        throw new AppError(409, 'EVENT_CODE_TAKEN', 'Event code already exists');
+      }
+    }
+
+    const updated = await this.eventRepo.update(id, {
+      ...input,
+      updatedAt: this.clock.now(),
+    });
+    if (!updated) {
+      throw new AppError(404, 'EVENT_NOT_FOUND', 'Event not found');
+    }
+    return updated;
   }
 
-  async deleteEvent(_id: string): Promise<void> {
-    throw new Error('Not implemented');
+  async deleteEvent(id: string): Promise<void> {
+    const existing = await this.eventRepo.findById(id);
+    if (!existing) {
+      throw new AppError(404, 'EVENT_NOT_FOUND', 'Event not found');
+    }
+
+    const hasBookings = await this.bookingRepo.hasBookingsForEvent(id);
+    if (hasBookings) {
+      throw new AppError(
+        409,
+        'EVENT_HAS_BOOKINGS',
+        'Cannot delete an event that has existing bookings'
+      );
+    }
+
+    const deleted = await this.eventRepo.delete(id);
+    if (!deleted) {
+      throw new AppError(404, 'EVENT_NOT_FOUND', 'Event not found');
+    }
   }
 
   async listAllEvents(): Promise<Event[]> {
-    throw new Error('Not implemented');
+    return this.eventRepo.findAll();
   }
 }
