@@ -83,10 +83,10 @@ export class EventService {
   }
 
   async listUpcomingEvents(): Promise<Event[]> {
-    throw new Error('Not implemented');
+    return this.eventRepo.findUpcoming(this.clock.now());
   }
 
-  async searchUpcomingEvents(_filters: EventSearchFilters): Promise<Event[]> {
-    throw new Error('Not implemented');
+  async searchUpcomingEvents(filters: EventSearchFilters): Promise<Event[]> {
+    return this.eventRepo.searchUpcoming(this.clock.now(), filters);
   }
 }

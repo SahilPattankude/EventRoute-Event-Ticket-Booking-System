@@ -1,14 +1,19 @@
 import { Router } from 'express';
 import { EventController } from '../controllers/eventController';
 import { authenticate, requireRole } from '../middleware/authMiddleware';
-import { validateBody, validateParams } from '../middleware/validate';
+import { validateBody, validateParams, validateQuery } from '../middleware/validate';
 import { AuthService } from '../services/authService';
 import { EventService } from '../services/eventService';
 import { uuidParamSchema } from '../validators/commonValidators';
-import { createEventSchema, updateEventSchema } from '../validators/eventValidators';
+import {
+  createEventSchema,
+  searchEventsQuerySchema,
+  updateEventSchema,
+} from '../validators/eventValidators';
 
 /**
  * Creates Express router for /api/events endpoints.
+ * Registers /search before /:id parameterized routes.
  */
 export function createEventRouter(
   eventService: EventService,
@@ -16,6 +21,14 @@ export function createEventRouter(
 ): Router {
   const router = Router();
   const controller = new EventController(eventService);
+
+  router.get('/', authenticate(authService), controller.listUpcoming);
+  router.get(
+    '/search',
+    authenticate(authService),
+    validateQuery(searchEventsQuerySchema),
+    controller.searchUpcoming
+  );
 
   router.post(
     '/',
