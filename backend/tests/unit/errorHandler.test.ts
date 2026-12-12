@@ -44,6 +44,17 @@ describe('Centralized Error Handler', () => {
     });
   });
 
+  it('returns 413 PAYLOAD_TOO_LARGE on oversized JSON payload', async () => {
+    const res = await request(buildApp())
+      .post('/echo')
+      .send({ data: 'x'.repeat(150 * 1024) });
+
+    expect(res.status).toBe(413);
+    expect(res.body).toEqual({
+      error: { code: 'PAYLOAD_TOO_LARGE', message: 'Request payload is too large' },
+    });
+  });
+
   it('hides internal error messages and stack traces on unexpected errors', async () => {
     const res = await request(buildApp()).get('/unexpected');
     expect(res.status).toBe(500);

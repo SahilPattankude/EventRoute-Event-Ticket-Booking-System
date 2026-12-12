@@ -28,4 +28,18 @@ describe('Express Application Health & Security Baseline', () => {
       .set('Origin', 'https://evil.example.com');
     expect(blocked.headers['access-control-allow-origin']).toBeUndefined();
   });
+
+  it('returns standardized JSON 404 NOT_FOUND for unknown routes', async () => {
+    const app = createApp();
+    const response = await request(app).get('/api/unknown-route');
+
+    expect(response.status).toBe(404);
+    expect(response.headers['content-type']).toMatch(/application\/json/i);
+    expect(response.body).toEqual({
+      error: {
+        code: 'NOT_FOUND',
+        message: 'Endpoint not found',
+      },
+    });
+  });
 });
