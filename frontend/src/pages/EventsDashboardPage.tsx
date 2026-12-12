@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { FilterX, Search } from 'lucide-react';
+import { BookingDialog } from '../components/BookingDialog';
 import { EventCard } from '../components/EventCard';
 import { Navbar } from '../components/Navbar';
 import { useAuth } from '../context/AuthContext';
@@ -17,6 +18,7 @@ export function EventsDashboardPage({
   const { api } = useAuth();
 
   const [events, setEvents] = useState<EventItem[]>([]);
+  const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [filterError, setFilterError] = useState<string | null>(null);
@@ -366,12 +368,22 @@ export function EventsDashboardPage({
               <EventCard
                 key={event.id}
                 event={event}
-                onBook={(selected) => onSelectEventToBook?.(selected)}
+                onBook={(selected) => {
+                  setSelectedEvent(selected);
+                  onSelectEventToBook?.(selected);
+                }}
               />
             ))}
           </ul>
         )}
       </main>
+
+      <BookingDialog
+        event={selectedEvent}
+        onClose={() => setSelectedEvent(null)}
+        onBooked={loadUpcoming}
+        onRefreshEvents={loadUpcoming}
+      />
     </div>
   );
 }
