@@ -5,6 +5,7 @@ import { errorHandler } from './middleware/errorHandler';
 import { createAuthRouter, LoginRateLimitOptions } from './routes/authRoutes';
 import { createAdminEventRouter, createEventRouter } from './routes/eventRoutes';
 import { AuthService } from './services/authService';
+import { BookingService } from './services/bookingService';
 import { EventService } from './services/eventService';
 
 export interface AppDependencies {
@@ -12,6 +13,7 @@ export interface AppDependencies {
   loginRateLimit?: LoginRateLimitOptions;
   authService?: AuthService;
   eventService?: EventService;
+  bookingService?: BookingService;
 }
 
 /**
@@ -37,7 +39,10 @@ export function createApp(deps: AppDependencies = {}): Express {
   }
 
   if (deps.eventService && deps.authService) {
-    app.use('/api/events', createEventRouter(deps.eventService, deps.authService));
+    app.use(
+      '/api/events',
+      createEventRouter(deps.eventService, deps.authService, deps.bookingService)
+    );
     app.use(
       '/api/admin/events',
       createAdminEventRouter(deps.eventService, deps.authService)

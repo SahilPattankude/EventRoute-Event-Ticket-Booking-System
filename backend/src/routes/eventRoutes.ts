@@ -1,8 +1,10 @@
 import { Router } from 'express';
+import { BookingController } from '../controllers/bookingController';
 import { EventController } from '../controllers/eventController';
 import { authenticate, requireRole } from '../middleware/authMiddleware';
 import { validateBody, validateParams, validateQuery } from '../middleware/validate';
 import { AuthService } from '../services/authService';
+import { BookingService } from '../services/bookingService';
 import { EventService } from '../services/eventService';
 import { uuidParamSchema } from '../validators/commonValidators';
 import {
@@ -17,7 +19,8 @@ import {
  */
 export function createEventRouter(
   eventService: EventService,
-  authService: AuthService
+  authService: AuthService,
+  bookingService?: BookingService
 ): Router {
   const router = Router();
   const controller = new EventController(eventService);
@@ -52,6 +55,16 @@ export function createEventRouter(
     validateParams(uuidParamSchema),
     controller.delete
   );
+
+  if (bookingService) {
+    const bookingController = new BookingController(bookingService);
+    router.post(
+      '/:id/book',
+      authenticate(authService),
+      validateParams(uuidParamSchema),
+      bookingController.book
+    );
+  }
 
   return router;
 }
