@@ -1,6 +1,7 @@
 import { FormEvent, useId, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, Ticket, UserPlus } from 'lucide-react';
+import { Eye, EyeOff, UserPlus } from 'lucide-react';
+import { BrandMark } from '../components/BrandMark';
 import { useAuth } from '../context/AuthContext';
 import { ApiRequestError } from '../services/apiClient';
 
@@ -74,24 +75,24 @@ export function RegisterPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50 flex items-center justify-center px-4 py-12">
-      <section className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="h-10 w-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center">
-            <Ticket className="h-5 w-5" aria-hidden="true" />
+    <main className="min-h-screen bg-[#FDFCF7] bg-[radial-gradient(ellipse_at_top,rgba(29,90,108,0.09),transparent_55%)] flex items-center justify-center px-4 py-12">
+      <section className="w-full max-w-md rounded-2xl border border-[#D9CFB8] bg-white p-6 sm:p-8 shadow-[0_1px_2px_rgba(16,59,71,0.05),0_12px_32px_rgba(16,59,71,0.09)]">
+        <div className="mb-6 border-b border-[#E8DFC8] pb-5">
+          <div className="mb-4">
+            <BrandMark size="md" />
           </div>
-          <div>
-            <h1 className="text-xl font-bold text-slate-900">Create your account</h1>
-            <p className="text-sm text-slate-600">
-              Start booking upcoming live events in seconds.
-            </p>
-          </div>
+          <h1 className="font-display text-2xl font-medium text-[#103B47]">
+            Create your account
+          </h1>
+          <p className="mt-1 font-serif-accent italic text-base text-[#3A3A3A]">
+            Start booking upcoming live events in seconds.
+          </p>
         </div>
 
         {apiError && (
           <div
             role="alert"
-            className="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+            className="mb-4 rounded-lg border border-[#B8593E]/40 bg-[#B8593E]/10 px-4 py-3 text-sm text-[#8B3A24]"
           >
             {apiError}
           </div>
@@ -101,7 +102,7 @@ export function RegisterPage() {
           <div>
             <label
               htmlFor="register-name"
-              className="block text-sm font-medium text-slate-700 mb-1"
+              className="mb-1 block text-sm font-medium text-[#103B47]"
             >
               Full name
             </label>
@@ -120,11 +121,11 @@ export function RegisterPage() {
               }}
               aria-invalid={Boolean(fieldErrors.name)}
               aria-describedby={fieldErrors.name ? nameErrorId : undefined}
-              className="w-full min-h-12 rounded-lg border border-slate-300 px-3.5 py-2.5 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+              className="w-full min-h-12 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3.5 py-2.5 text-base text-[#1A1A1A] placeholder:text-[#6B6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
               placeholder="Aarav Sharma"
             />
             {fieldErrors.name && (
-              <p id={nameErrorId} className="mt-1 text-sm text-rose-700">
+              <p id={nameErrorId} className="mt-1 text-sm text-[#B8593E]">
                 {fieldErrors.name}
               </p>
             )}
@@ -133,7 +134,7 @@ export function RegisterPage() {
           <div>
             <label
               htmlFor="register-email"
-              className="block text-sm font-medium text-slate-700 mb-1"
+              className="mb-1 block text-sm font-medium text-[#103B47]"
             >
               Email address
             </label>
@@ -153,21 +154,21 @@ export function RegisterPage() {
               }}
               aria-invalid={Boolean(fieldErrors.email)}
               aria-describedby={fieldErrors.email ? emailErrorId : undefined}
-              className="w-full min-h-12 rounded-lg border border-slate-300 px-3.5 py-2.5 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+              className="w-full min-h-12 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3.5 py-2.5 text-base text-[#1A1A1A] placeholder:text-[#6B6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
               placeholder="you@example.com"
             />
             {fieldErrors.email && (
-              <p id={emailErrorId} className="mt-1 text-sm text-rose-700">
+              <p id={emailErrorId} className="mt-1 text-sm text-[#B8593E]">
                 {fieldErrors.email}
               </p>
             )}
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-1">
+            <div className="mb-1 flex items-center justify-between">
               <label
                 htmlFor="register-password"
-                className="block text-sm font-medium text-slate-700"
+                className="block text-sm font-medium text-[#103B47]"
               >
                 Password
               </label>
@@ -176,7 +177,7 @@ export function RegisterPage() {
                 aria-pressed={showPassword}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 rounded px-1 py-0.5"
+                className="inline-flex items-center gap-1 rounded px-1 py-0.5 text-xs font-medium text-[#1D5A6C] hover:text-[#103B47] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
               >
                 {showPassword ? (
                   <>
@@ -191,7 +192,7 @@ export function RegisterPage() {
                 )}
               </button>
             </div>
-            <p id={passwordHintId} className="text-xs text-slate-500 mb-1">
+            <p id={passwordHintId} className="mb-1 text-xs text-[#6B6B6B]">
               Eight or more characters.
             </p>
             <input
@@ -214,10 +215,10 @@ export function RegisterPage() {
                   ? `${passwordHintId} ${passwordErrorId}`
                   : passwordHintId
               }
-              className="w-full min-h-12 rounded-lg border border-slate-300 px-3.5 py-2.5 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+              className="w-full min-h-12 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3.5 py-2.5 text-base text-[#1A1A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
             />
             {fieldErrors.password && (
-              <p id={passwordErrorId} className="mt-1 text-sm text-rose-700">
+              <p id={passwordErrorId} className="mt-1 text-sm text-[#B8593E]">
                 {fieldErrors.password}
               </p>
             )}
@@ -226,7 +227,7 @@ export function RegisterPage() {
           <div>
             <label
               htmlFor="register-confirm-password"
-              className="block text-sm font-medium text-slate-700 mb-1"
+              className="mb-1 block text-sm font-medium text-[#103B47]"
             >
               Confirm password
             </label>
@@ -248,10 +249,10 @@ export function RegisterPage() {
               }}
               aria-invalid={Boolean(fieldErrors.confirmPassword)}
               aria-describedby={fieldErrors.confirmPassword ? confirmErrorId : undefined}
-              className="w-full min-h-12 rounded-lg border border-slate-300 px-3.5 py-2.5 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+              className="w-full min-h-12 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3.5 py-2.5 text-base text-[#1A1A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
             />
             {fieldErrors.confirmPassword && (
-              <p id={confirmErrorId} className="mt-1 text-sm text-rose-700">
+              <p id={confirmErrorId} className="mt-1 text-sm text-[#B8593E]">
                 {fieldErrors.confirmPassword}
               </p>
             )}
@@ -260,18 +261,18 @@ export function RegisterPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full min-h-12 inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-base font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className="w-full min-h-12 inline-flex items-center justify-center gap-2 rounded-lg bg-[#1D5A6C] px-4 py-2.5 text-base font-semibold text-[#FDFCF7] hover:bg-[#103B47] disabled:cursor-not-allowed disabled:opacity-60 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
           >
-            <UserPlus className="h-4 w-4" aria-hidden="true" />
+            <UserPlus className="h-4 w-4 text-[#EBC783]" aria-hidden="true" />
             {isSubmitting ? 'Creating account...' : 'Create Account'}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-600">
+        <p className="mt-6 text-center text-sm text-[#3A3A3A]">
           Already have an account?{' '}
           <Link
             to="/login"
-            className="font-semibold text-indigo-600 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 rounded"
+            className="rounded font-semibold text-[#1D5A6C] hover:text-[#103B47] underline decoration-[#D89A3E]/60 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
           >
             Sign in
           </Link>

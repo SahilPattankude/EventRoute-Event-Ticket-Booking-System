@@ -131,15 +131,18 @@ export function EventsDashboardPage({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#FDFCF7] text-[#1A1A1A]">
       <Navbar />
 
       <main id="main-content" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#D89A3E]">
+            Live Curated Schedule
+          </p>
+          <h1 className="mt-1 font-display text-2xl sm:text-3xl font-medium tracking-tight text-[#103B47]">
             Upcoming Events
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 font-serif-accent italic text-base text-[#3A3A3A]">
             Browse live concerts, conferences, sports fixtures, and theatre shows.
           </p>
         </div>
@@ -147,14 +150,14 @@ export function EventsDashboardPage({
         <section
           role="search"
           aria-label="Filter upcoming events"
-          className="mb-8 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-xs"
+          className="mb-8 rounded-2xl border border-[#E8DFC8] bg-white p-4 sm:p-6 shadow-[0_1px_2px_rgba(16,59,71,0.04),0_8px_24px_rgba(16,59,71,0.06)]"
         >
           <form onSubmit={handleSearch} className="space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <label
                   htmlFor="filter-q"
-                  className="block text-sm font-medium text-slate-700 mb-1"
+                  className="mb-1 block text-sm font-medium text-[#103B47]"
                 >
                   Search events
                 </label>
@@ -166,14 +169,14 @@ export function EventsDashboardPage({
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   placeholder="Event name..."
-                  className="w-full min-h-11 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                  className="w-full min-h-11 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3 py-2 text-sm text-[#1A1A1A] placeholder:text-[#6B6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="filter-venue"
-                  className="block text-sm font-medium text-slate-700 mb-1"
+                  className="mb-1 block text-sm font-medium text-[#103B47]"
                 >
                   Venue
                 </label>
@@ -184,14 +187,14 @@ export function EventsDashboardPage({
                   value={venue}
                   onChange={(e) => setVenue(e.target.value)}
                   placeholder="City or venue..."
-                  className="w-full min-h-11 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                  className="w-full min-h-11 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3 py-2 text-sm text-[#1A1A1A] placeholder:text-[#6B6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="filter-category"
-                  className="block text-sm font-medium text-slate-700 mb-1"
+                  className="mb-1 block text-sm font-medium text-[#103B47]"
                 >
                   Category
                 </label>
@@ -200,7 +203,7 @@ export function EventsDashboardPage({
                   name="category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value as EventCategory | '')}
-                  className="w-full min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                  className="w-full min-h-11 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3 py-2 text-sm text-[#1A1A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                 >
                   <option value="">All categories</option>
                   <option value="concert">Concert</option>
@@ -214,7 +217,7 @@ export function EventsDashboardPage({
                 <div>
                   <label
                     htmlFor="filter-min-price"
-                    className="block text-sm font-medium text-slate-700 mb-1"
+                    className="mb-1 block text-sm font-medium text-[#103B47]"
                   >
                     Min price (₹)
                   </label>
@@ -226,13 +229,13 @@ export function EventsDashboardPage({
                     value={minRupees}
                     onChange={(e) => setMinRupees(e.target.value)}
                     placeholder="0"
-                    className="w-full min-h-11 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                    className="w-full min-h-11 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3 py-2 text-sm text-[#1A1A1A] placeholder:text-[#6B6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="filter-max-price"
-                    className="block text-sm font-medium text-slate-700 mb-1"
+                    className="mb-1 block text-sm font-medium text-[#103B47]"
                   >
                     Max price (₹)
                   </label>
@@ -244,17 +247,17 @@ export function EventsDashboardPage({
                     value={maxRupees}
                     onChange={(e) => setMaxRupees(e.target.value)}
                     placeholder="5000"
-                    className="w-full min-h-11 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                    className="w-full min-h-11 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3 py-2 text-sm text-[#1A1A1A] placeholder:text-[#6B6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 items-end">
+            <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <label
                   htmlFor="filter-from"
-                  className="block text-sm font-medium text-slate-700 mb-1"
+                  className="mb-1 block text-sm font-medium text-[#103B47]"
                 >
                   From date
                 </label>
@@ -264,14 +267,14 @@ export function EventsDashboardPage({
                   type="datetime-local"
                   value={from}
                   onChange={(e) => setFrom(e.target.value)}
-                  className="w-full min-h-11 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                  className="w-full min-h-11 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3 py-2 text-sm text-[#1A1A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="filter-to"
-                  className="block text-sm font-medium text-slate-700 mb-1"
+                  className="mb-1 block text-sm font-medium text-[#103B47]"
                 >
                   To date
                 </label>
@@ -281,7 +284,7 @@ export function EventsDashboardPage({
                   type="datetime-local"
                   value={to}
                   onChange={(e) => setTo(e.target.value)}
-                  className="w-full min-h-11 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                  className="w-full min-h-11 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3 py-2 text-sm text-[#1A1A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                 />
               </div>
 
@@ -289,23 +292,23 @@ export function EventsDashboardPage({
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[#D9CFB8] bg-white px-4 py-2 text-sm font-medium text-[#103B47] hover:bg-[#F5EFE0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                 >
                   <FilterX className="h-4 w-4" aria-hidden="true" />
                   Clear filters
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-[#1D5A6C] px-5 py-2 text-sm font-semibold text-[#FDFCF7] hover:bg-[#103B47] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                 >
-                  <Search className="h-4 w-4" aria-hidden="true" />
+                  <Search className="h-4 w-4 text-[#EBC783]" aria-hidden="true" />
                   Apply filters
                 </button>
               </div>
             </div>
 
             {filterError && (
-              <p role="alert" className="text-sm font-medium text-rose-700">
+              <p role="alert" className="text-sm font-medium text-[#B8593E]">
                 {filterError}
               </p>
             )}
@@ -315,13 +318,13 @@ export function EventsDashboardPage({
         {error && (
           <div
             role="alert"
-            className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+            className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#B8593E]/40 bg-[#B8593E]/10 px-4 py-3 text-sm text-[#8B3A24]"
           >
             <span>{error}</span>
             <button
               type="button"
               onClick={loadUpcoming}
-              className="rounded-lg bg-rose-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-800"
+              className="rounded-lg bg-[#B8593E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#97462F]"
             >
               Retry
             </button>
@@ -337,27 +340,27 @@ export function EventsDashboardPage({
             {[1, 2, 3].map((item) => (
               <div
                 key={item}
-                className="h-56 animate-pulse rounded-2xl border border-slate-200 bg-white p-5"
+                className="h-56 animate-pulse rounded-2xl border border-[#E8DFC8] bg-white p-5"
               >
-                <div className="h-5 w-24 rounded bg-slate-200 mb-4" />
-                <div className="h-6 w-3/4 rounded bg-slate-200 mb-3" />
-                <div className="h-4 w-1/2 rounded bg-slate-100 mb-2" />
-                <div className="h-4 w-1/3 rounded bg-slate-100" />
+                <div className="mb-4 h-5 w-24 rounded bg-[#F2ECD9]" />
+                <div className="mb-3 h-6 w-3/4 rounded bg-[#F2ECD9]" />
+                <div className="mb-2 h-4 w-1/2 rounded bg-[#F5EFE0]" />
+                <div className="h-4 w-1/3 rounded bg-[#F5EFE0]" />
               </div>
             ))}
           </div>
         ) : events.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-            <h2 className="text-base font-semibold text-slate-900">
+          <div className="rounded-2xl border border-dashed border-[#D9CFB8] bg-white p-12 text-center">
+            <h2 className="font-display text-lg font-medium text-[#103B47]">
               No upcoming events match your criteria
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-[#3A3A3A]">
               Try adjusting your search query, dates, or rupee price range.
             </p>
             <button
               type="button"
               onClick={handleClearFilters}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[#D9CFB8] bg-white px-4 py-2 text-sm font-medium text-[#103B47] hover:bg-[#F5EFE0]"
             >
               Reset filters
             </button>

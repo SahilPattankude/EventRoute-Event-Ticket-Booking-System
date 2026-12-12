@@ -1,6 +1,7 @@
 import { NavLink, useNavigate } from 'react-router-dom';
-import { CalendarDays, LogOut, ShieldCheck, Ticket, TicketCheck } from 'lucide-react';
+import { CalendarDays, LogOut, ShieldCheck, TicketCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { BrandMark } from './BrandMark';
 
 export function Navbar() {
   const { user, isAdmin, logout } = useAuth();
@@ -12,17 +13,17 @@ export function Navbar() {
   };
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 ${
+    `inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C] ${
       isActive
-        ? 'bg-indigo-50 text-indigo-700'
-        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+        ? 'bg-[#F5EFE0] text-[#103B47] ring-1 ring-[#D9CFB8]'
+        : 'text-[#3A3A3A] hover:bg-[#F2ECD9]/70 hover:text-[#103B47]'
     }`;
 
   return (
-    <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-[#E8DFC8] bg-[#FDFCF7]/95 backdrop-blur">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-30 rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-30 rounded-md bg-[#1D5A6C] px-3 py-1.5 text-sm font-medium text-[#FDFCF7]"
       >
         Skip to main content
       </a>
@@ -30,12 +31,10 @@ export function Navbar() {
         <div className="flex items-center gap-6">
           <NavLink
             to="/"
-            className="inline-flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 rounded"
+            className="inline-flex items-center rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
+            aria-label="StagePass home"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
-              <Ticket className="h-4 w-4" aria-hidden="true" />
-            </span>
-            StagePass
+            <BrandMark size="sm" />
           </NavLink>
 
           <nav aria-label="Primary" className="flex items-center gap-1 sm:gap-2">
@@ -58,9 +57,9 @@ export function Navbar() {
 
         <div className="flex items-center gap-3">
           {user && (
-            <div className="hidden sm:flex items-center gap-2 text-sm text-slate-700">
-              <span className="font-medium text-slate-900">{user.name}</span>
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium capitalize text-slate-700">
+            <div className="hidden sm:flex items-center gap-2 text-sm text-[#3A3A3A]">
+              <span className="font-medium text-[#1A1A1A]">{user.name}</span>
+              <span className="rounded-full border border-[#D9CFB8] bg-[#F5EFE0] px-2.5 py-0.5 text-xs font-medium capitalize text-[#103B47]">
                 {user.role}
               </span>
             </div>
@@ -68,7 +67,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D9CFB8] bg-white px-3 py-2 text-sm font-medium text-[#103B47] hover:bg-[#F5EFE0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
           >
             <LogOut className="h-4 w-4" aria-hidden="true" />
             Sign out

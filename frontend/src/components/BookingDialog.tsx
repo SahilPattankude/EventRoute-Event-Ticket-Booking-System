@@ -118,15 +118,15 @@ export function BookingDialog({
         e.preventDefault();
         if (!isSubmitting) onClose();
       }}
-      className="m-auto w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-0 shadow-xl text-slate-900"
+      className="m-auto w-full max-w-lg rounded-2xl border border-[#D9CFB8] bg-[#FDFCF7] p-0 text-[#1A1A1A] shadow-[0_20px_50px_rgba(16,59,71,0.22)]"
     >
       <div className="p-6">
-        <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#E8DFC8] pb-4">
           <div>
-            <p className="font-mono text-xs font-medium text-indigo-700">
+            <p className="font-mono text-xs font-medium text-[#1D5A6C]">
               {event.code}
             </p>
-            <h1 id={titleId} className="text-xl font-bold text-slate-900 mt-0.5">
+            <h1 id={titleId} className="mt-0.5 font-display text-xl font-semibold text-[#103B47]">
               {event.name}
             </h1>
           </div>
@@ -135,24 +135,24 @@ export function BookingDialog({
             aria-label="Close booking dialog"
             disabled={isSubmitting}
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className="rounded-lg p-1.5 text-[#6B6B6B] hover:bg-[#F2ECD9] hover:text-[#103B47] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="mt-4 space-y-1.5 rounded-xl bg-slate-50 p-4 text-sm text-slate-700">
+        <div className="mt-4 space-y-1.5 rounded-xl border border-[#E8DFC8] bg-[#F5EFE0]/70 p-4 text-sm text-[#3A3A3A]">
           <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            <MapPin className="h-4 w-4 text-[#1D5A6C]" aria-hidden="true" />
             <span>{event.venue}</span>
           </div>
           <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            <Calendar className="h-4 w-4 text-[#1D5A6C]" aria-hidden="true" />
             <span>{formattedDate}</span>
           </div>
-          <div className="flex items-center justify-between pt-2 border-t border-slate-200 mt-2">
+          <div className="mt-2 flex items-center justify-between border-t border-[#D9CFB8] pt-2">
             <span>Ticket price: {formatInrFromPaise(event.ticketPrice)}</span>
-            <span className="font-medium text-emerald-700">
+            <span className="font-medium text-[#1D5A6C]">
               {event.seatsAvailable} seats available
             </span>
           </div>
@@ -162,10 +162,10 @@ export function BookingDialog({
           <div className="mt-5 space-y-4">
             <div
               role="status"
-              className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900"
+              className="flex items-start gap-3 rounded-xl border border-[#6FA090]/50 bg-[#A8CDBD]/25 p-4 text-sm text-[#103B47]"
             >
               <CheckCircle2
-                className="h-5 w-5 shrink-0 text-emerald-600 mt-0.5"
+                className="mt-0.5 h-5 w-5 shrink-0 text-[#1D5A6C]"
                 aria-hidden="true"
               />
               <div>
@@ -181,7 +181,7 @@ export function BookingDialog({
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-11 rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                className="min-h-11 rounded-lg bg-[#1D5A6C] px-5 py-2 text-sm font-semibold text-[#FDFCF7] hover:bg-[#103B47] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
               >
                 Done
               </button>
@@ -192,7 +192,7 @@ export function BookingDialog({
             {apiError && (
               <div
                 role="alert"
-                className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+                className="rounded-lg border border-[#B8593E]/40 bg-[#B8593E]/10 px-4 py-3 text-sm text-[#8B3A24]"
               >
                 {apiError}
               </div>
@@ -201,7 +201,7 @@ export function BookingDialog({
             <div>
               <label
                 htmlFor="booking-tickets"
-                className="block text-sm font-medium text-slate-700 mb-1"
+                className="mb-1 block text-sm font-medium text-[#103B47]"
               >
                 Number of tickets
               </label>
@@ -218,20 +218,20 @@ export function BookingDialog({
                 }}
                 aria-invalid={Boolean(fieldError)}
                 aria-describedby={fieldError ? inputErrorId : undefined}
-                className="w-full min-h-12 rounded-lg border border-slate-300 px-3.5 py-2.5 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                className="w-full min-h-12 rounded-lg border border-[#D9CFB8] bg-white px-3.5 py-2.5 text-base text-[#1A1A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
               />
               {fieldError && (
-                <p id={inputErrorId} className="mt-1 text-sm text-rose-700">
+                <p id={inputErrorId} className="mt-1 text-sm text-[#B8593E]">
                   {fieldError}
                 </p>
               )}
             </div>
 
-            <div className="flex items-center justify-between rounded-xl border border-slate-200 px-4 py-3">
-              <span className="text-sm font-medium text-slate-700">Total price</span>
+            <div className="flex items-center justify-between rounded-xl border border-[#D9CFB8] bg-white px-4 py-3">
+              <span className="text-sm font-medium text-[#3A3A3A]">Total price</span>
               <span
                 data-testid="booking-total"
-                className="text-lg font-bold text-slate-900"
+                className="font-display text-lg font-semibold text-[#103B47]"
               >
                 {liveTotalPaise !== null ? formatInrFromPaise(liveTotalPaise) : '—'}
               </span>
@@ -242,16 +242,16 @@ export function BookingDialog({
                 type="button"
                 disabled={isSubmitting}
                 onClick={onClose}
-                className="min-h-11 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                className="min-h-11 rounded-lg border border-[#D9CFB8] bg-white px-4 py-2 text-sm font-medium text-[#103B47] hover:bg-[#F5EFE0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-[#1D5A6C] px-5 py-2 text-sm font-semibold text-[#FDFCF7] hover:bg-[#103B47] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
               >
-                <Ticket className="h-4 w-4" aria-hidden="true" />
+                <Ticket className="h-4 w-4 text-[#EBC783]" aria-hidden="true" />
                 {isSubmitting ? 'Confirming...' : 'Confirm Booking'}
               </button>
             </div>

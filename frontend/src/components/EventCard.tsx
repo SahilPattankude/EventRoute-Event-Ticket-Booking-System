@@ -24,48 +24,50 @@ export function EventCard({ event, now = new Date(), onBook }: EventCardProps) {
   }
 
   return (
-    <li className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-shadow hover:shadow-md">
+    <li className="flex flex-col justify-between rounded-2xl border border-[#E8DFC8] bg-white p-5 shadow-[0_1px_2px_rgba(16,59,71,0.05),0_8px_24px_rgba(16,59,71,0.06)] transition-shadow hover:shadow-[0_4px_12px_rgba(16,59,71,0.1),0_16px_32px_rgba(16,59,71,0.08)]">
       <div>
-        <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="mb-3 flex items-center justify-between gap-2">
           <span
             className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${meta.badgeClass}`}
           >
             {meta.label}
           </span>
-          <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs font-medium text-slate-700">
+          <span className="rounded bg-[#F2ECD9] px-2 py-0.5 font-mono text-xs font-medium text-[#103B47]">
             {event.code}
           </span>
         </div>
 
-        <h2 className="text-lg font-semibold text-slate-900 mb-2">{event.name}</h2>
+        <h2 className="mb-2 font-display text-lg font-semibold text-[#103B47]">
+          {event.name}
+        </h2>
 
-        <dl className="space-y-1.5 text-sm text-slate-600">
+        <dl className="space-y-1.5 text-sm text-[#3A3A3A]">
           <div className="flex items-center gap-2">
             <dt className="sr-only">Venue</dt>
-            <MapPin className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+            <MapPin className="h-4 w-4 shrink-0 text-[#7BAAB8]" aria-hidden="true" />
             <dd>{event.venue}</dd>
           </div>
           <div className="flex items-center gap-2">
             <dt className="sr-only">Date</dt>
-            <Calendar className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+            <Calendar className="h-4 w-4 shrink-0 text-[#7BAAB8]" aria-hidden="true" />
             <dd>{date}</dd>
           </div>
           <div className="flex items-center gap-2">
             <dt className="sr-only">Time</dt>
-            <Clock className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+            <Clock className="h-4 w-4 shrink-0 text-[#7BAAB8]" aria-hidden="true" />
             <dd>{time}</dd>
           </div>
         </dl>
       </div>
 
-      <div className="mt-5 pt-4 border-t border-slate-100 flex items-end justify-between gap-3">
+      <div className="mt-5 flex items-end justify-between gap-3 border-t border-[#E8DFC8] pt-4">
         <div>
-          <p className="text-lg font-bold text-slate-900">
+          <p className="font-display text-lg font-semibold text-[#103B47]">
             {formatInrFromPaise(event.ticketPrice)}
           </p>
           <p
             className={`text-xs font-medium ${
-              isSoldOut ? 'text-rose-700' : 'text-emerald-700'
+              isSoldOut ? 'text-[#B8593E]' : 'text-[#1D5A6C]'
             }`}
           >
             {isSoldOut ? '0 seats left' : `${event.seatsAvailable} seats left`}
@@ -77,13 +79,13 @@ export function EventCard({ event, now = new Date(), onBook }: EventCardProps) {
             type="button"
             disabled={isDisabled}
             onClick={() => onBook(event)}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-[#1D5A6C] px-4 py-2 text-sm font-semibold text-[#FDFCF7] hover:bg-[#103B47] disabled:cursor-not-allowed disabled:bg-[#E8DFC8] disabled:text-[#6B6B6B] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
           >
             <Ticket className="h-4 w-4" aria-hidden="true" />
             Book
           </button>
           {disabledReason && (
-            <span className="text-xs font-medium text-rose-700">{disabledReason}</span>
+            <span className="text-xs font-medium text-[#B8593E]">{disabledReason}</span>
           )}
         </div>
       </div>

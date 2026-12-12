@@ -90,16 +90,19 @@ export function MyBookingsPage() {
   const nowMs = Date.now();
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-[#FDFCF7] text-[#1A1A1A]">
       <Navbar />
 
       <main id="main-content" className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#D89A3E]">
+              Reservation Ledger
+            </p>
+            <h1 className="mt-1 font-display text-2xl font-medium tracking-tight text-[#103B47] sm:text-3xl">
               My Bookings
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 font-serif-accent italic text-base text-[#3A3A3A]">
               Review your reservations and manage upcoming bookings before the event starts.
             </p>
           </div>
@@ -108,7 +111,7 @@ export function MyBookingsPage() {
             type="button"
             onClick={() => void loadBookings()}
             disabled={isLoading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D9CFB8] bg-white px-3 py-2 text-sm font-medium text-[#103B47] hover:bg-[#F5EFE0] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
           >
             <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
             Refresh
@@ -118,7 +121,7 @@ export function MyBookingsPage() {
         {feedbackMessage && (
           <div
             role="status"
-            className="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+            className="mb-6 rounded-xl border border-[#6FA090]/50 bg-[#A8CDBD]/25 px-4 py-3 text-sm text-[#103B47]"
           >
             {feedbackMessage}
           </div>
@@ -127,7 +130,7 @@ export function MyBookingsPage() {
         {loadError && (
           <div
             role="alert"
-            className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+            className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#B8593E]/40 bg-[#B8593E]/10 px-4 py-3 text-sm text-[#8B3A24]"
           >
             <span className="inline-flex items-center gap-2">
               <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -136,7 +139,7 @@ export function MyBookingsPage() {
             <button
               type="button"
               onClick={() => void loadBookings()}
-              className="rounded-lg bg-rose-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-800"
+              className="rounded-lg bg-[#B8593E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#97462F]"
             >
               Try Again
             </button>
@@ -148,24 +151,24 @@ export function MyBookingsPage() {
             {Array.from({ length: 3 }).map((_, idx) => (
               <div
                 key={idx}
-                className="h-36 animate-pulse rounded-2xl border border-slate-200 bg-white p-5"
+                className="h-36 animate-pulse rounded-2xl border border-[#E8DFC8] bg-white p-5"
               >
-                <div className="h-5 w-48 rounded bg-slate-200" />
-                <div className="mt-3 h-4 w-72 rounded bg-slate-100" />
-                <div className="mt-6 h-4 w-36 rounded bg-slate-100" />
+                <div className="h-5 w-48 rounded bg-[#F2ECD9]" />
+                <div className="mt-3 h-4 w-72 rounded bg-[#F5EFE0]" />
+                <div className="mt-6 h-4 w-36 rounded bg-[#F5EFE0]" />
               </div>
             ))}
           </div>
         ) : bookings.length === 0 ? (
-          <section className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-            <TicketCheck className="mx-auto h-10 w-10 text-slate-400" aria-hidden="true" />
-            <h2 className="mt-3 text-lg font-semibold text-slate-900">No bookings yet</h2>
-            <p className="mt-1 text-sm text-slate-600">
+          <section className="rounded-2xl border border-dashed border-[#D9CFB8] bg-white p-12 text-center">
+            <TicketCheck className="mx-auto h-10 w-10 text-[#7BAAB8]" aria-hidden="true" />
+            <h2 className="mt-3 font-display text-lg font-medium text-[#103B47]">No bookings yet</h2>
+            <p className="mt-1 text-sm text-[#3A3A3A]">
               Explore upcoming concerts, conferences, sports matches, and theatre shows to reserve tickets.
             </p>
             <Link
               to="/"
-              className="mt-5 inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+              className="mt-5 inline-flex items-center rounded-lg bg-[#1D5A6C] px-4 py-2 text-sm font-semibold text-[#FDFCF7] hover:bg-[#103B47] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
             >
               Browse Events
             </Link>
@@ -183,7 +186,7 @@ export function MyBookingsPage() {
               return (
                 <li
                   key={booking.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-shadow hover:shadow-sm"
+                  className="rounded-2xl border border-[#E8DFC8] bg-white p-5 shadow-[0_1px_2px_rgba(16,59,71,0.04),0_8px_20px_rgba(16,59,71,0.05)] transition-shadow hover:shadow-[0_4px_12px_rgba(16,59,71,0.09)]"
                 >
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div className="space-y-2">
@@ -193,55 +196,55 @@ export function MyBookingsPage() {
                         >
                           {categoryMeta.label}
                         </span>
-                        <span className="font-mono text-xs text-slate-500">
+                        <span className="rounded bg-[#F2ECD9] px-2 py-0.5 font-mono text-xs text-[#103B47]">
                           {booking.event.code}
                         </span>
                         {isConfirmed ? (
-                          <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
+                          <span className="inline-flex items-center rounded-full border border-[#6FA090]/45 bg-[#A8CDBD]/30 px-2.5 py-0.5 text-xs font-semibold text-[#103B47]">
                             Confirmed
                           </span>
                         ) : (
-                          <span className="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-800">
+                          <span className="inline-flex items-center rounded-full border border-[#B8593E]/35 bg-[#B8593E]/10 px-2.5 py-0.5 text-xs font-semibold text-[#8B3A24]">
                             Cancelled
                           </span>
                         )}
                       </div>
 
-                      <h2 className="text-lg font-semibold text-slate-900">
+                      <h2 className="font-display text-lg font-semibold text-[#103B47]">
                         {booking.event.name}
                       </h2>
 
-                      <dl className="grid grid-cols-1 gap-x-6 gap-y-1.5 text-sm text-slate-600 sm:grid-cols-2">
+                      <dl className="grid grid-cols-1 gap-x-6 gap-y-1.5 text-sm text-[#3A3A3A] sm:grid-cols-2">
                         <div className="flex items-center gap-2">
-                          <MapPin className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                          <MapPin className="h-4 w-4 shrink-0 text-[#7BAAB8]" aria-hidden="true" />
                           <span>{booking.event.venue}</span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <Calendar className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                          <Calendar className="h-4 w-4 shrink-0 text-[#7BAAB8]" aria-hidden="true" />
                           <span>{eventTime.full}</span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <Ticket className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                          <Ticket className="h-4 w-4 shrink-0 text-[#7BAAB8]" aria-hidden="true" />
                           <span>
                             {booking.tickets} {booking.tickets === 1 ? 'ticket' : 'tickets'}
                           </span>
                         </div>
-                        <div className="text-xs text-slate-500">
+                        <div className="text-xs text-[#6B6B6B]">
                           Booked on {bookedTime.full}
                         </div>
                       </dl>
 
                       {booking.cancelledAt && (
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-[#6B6B6B]">
                           Voided on {formatEventDateTime(booking.cancelledAt).full}
                         </p>
                       )}
                     </div>
 
-                    <div className="flex flex-row items-center justify-between gap-4 border-t border-slate-100 pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
+                    <div className="flex flex-row items-center justify-between gap-4 border-t border-[#E8DFC8] pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
                       <div className="sm:text-right">
-                        <p className="text-xs text-slate-500">Total paid</p>
-                        <p className="text-lg font-bold text-slate-900">
+                        <p className="text-xs text-[#6B6B6B]">Total paid</p>
+                        <p className="font-display text-lg font-semibold text-[#103B47]">
                           {formatInrFromPaise(booking.totalPrice)}
                         </p>
                       </div>
@@ -250,7 +253,7 @@ export function MyBookingsPage() {
                         <button
                           type="button"
                           onClick={() => setBookingToCancel(booking)}
-                          className="rounded-lg border border-rose-300 bg-white px-3.5 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"
+                          className="rounded-lg border border-[#B8593E]/50 bg-white px-3.5 py-2 text-sm font-semibold text-[#B8593E] hover:bg-[#B8593E]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8593E]"
                         >
                           Cancel Booking
                         </button>
@@ -271,19 +274,19 @@ export function MyBookingsPage() {
           e.preventDefault();
           handleCloseDialog();
         }}
-        className="m-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-950/60"
+        className="m-auto w-full max-w-md rounded-2xl border border-[#D9CFB8] bg-[#FDFCF7] p-0 text-[#1A1A1A] shadow-[0_20px_50px_rgba(16,59,71,0.22)]"
       >
         {bookingToCancel && (
           <div className="p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h1 id={dialogTitleId} className="text-lg font-bold text-slate-900">
+                <h1 id={dialogTitleId} className="font-display text-lg font-semibold text-[#103B47]">
                   Cancel Reservation
                 </h1>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-[#3A3A3A]">
                   Are you sure you want to give up {bookingToCancel.tickets}{' '}
                   {bookingToCancel.tickets === 1 ? 'ticket' : 'tickets'} for{' '}
-                  <span className="font-semibold text-slate-900">
+                  <span className="font-semibold text-[#103B47]">
                     {bookingToCancel.event.name}
                   </span>
                   ?
@@ -293,16 +296,16 @@ export function MyBookingsPage() {
                 type="button"
                 onClick={handleCloseDialog}
                 aria-label="Close dialog"
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                className="rounded-lg p-1.5 text-[#6B6B6B] hover:bg-[#F2ECD9] hover:text-[#103B47] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="mt-4 rounded-xl bg-slate-50 p-3.5 text-sm text-slate-700">
+            <div className="mt-4 rounded-xl border border-[#E8DFC8] bg-[#F5EFE0]/70 p-3.5 text-sm text-[#3A3A3A]">
               <div className="flex items-center justify-between">
                 <span>Reservation amount</span>
-                <span className="font-semibold text-slate-900">
+                <span className="font-display font-semibold text-[#103B47]">
                   {formatInrFromPaise(bookingToCancel.totalPrice)}
                 </span>
               </div>
@@ -311,7 +314,7 @@ export function MyBookingsPage() {
             {cancelError && (
               <div
                 role="alert"
-                className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-800"
+                className="mt-4 rounded-lg border border-[#B8593E]/40 bg-[#B8593E]/10 px-3 py-2 text-sm text-[#8B3A24]"
               >
                 {cancelError}
               </div>
@@ -323,7 +326,7 @@ export function MyBookingsPage() {
                 autoFocus
                 onClick={handleCloseDialog}
                 disabled={isCancelling}
-                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                className="rounded-lg border border-[#D9CFB8] bg-white px-4 py-2 text-sm font-medium text-[#103B47] hover:bg-[#F5EFE0] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
               >
                 Keep Booking
               </button>
@@ -331,7 +334,7 @@ export function MyBookingsPage() {
                 type="button"
                 onClick={() => void handleConfirmCancel()}
                 disabled={isCancelling}
-                className="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"
+                className="rounded-lg bg-[#B8593E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#97462F] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8593E]"
               >
                 {isCancelling ? 'Processing...' : 'Confirm Cancellation'}
               </button>

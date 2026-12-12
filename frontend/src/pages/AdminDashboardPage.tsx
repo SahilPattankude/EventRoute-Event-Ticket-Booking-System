@@ -262,16 +262,19 @@ export function AdminDashboardPage() {
   const nowMs = Date.now();
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-[#FDFCF7] text-[#1A1A1A]">
       <Navbar />
 
       <main id="main-content" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#D89A3E]">
+              Operations Console
+            </p>
+            <h1 className="mt-1 font-display text-2xl font-medium tracking-tight text-[#103B47] sm:text-3xl">
               Admin Dashboard
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 font-serif-accent italic text-base text-[#3A3A3A]">
               Create, update, and manage event schedules, INR pricing, and seat inventory.
             </p>
           </div>
@@ -280,7 +283,7 @@ export function AdminDashboardPage() {
             type="button"
             onClick={() => void loadEvents()}
             disabled={isLoading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D9CFB8] bg-white px-3 py-2 text-sm font-medium text-[#103B47] hover:bg-[#F5EFE0] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
           >
             <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
             Refresh
@@ -290,7 +293,7 @@ export function AdminDashboardPage() {
         {feedbackMessage && (
           <div
             role="status"
-            className="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+            className="mb-6 rounded-xl border border-[#6FA090]/50 bg-[#A8CDBD]/25 px-4 py-3 text-sm text-[#103B47]"
           >
             {feedbackMessage}
           </div>
@@ -298,16 +301,16 @@ export function AdminDashboardPage() {
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <section className="lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+            <div className="rounded-2xl border border-[#E8DFC8] bg-white p-6 shadow-[0_1px_2px_rgba(16,59,71,0.04),0_8px_24px_rgba(16,59,71,0.06)]">
               <div className="mb-4 flex items-center justify-between">
-                <h2 className="text-lg font-semibold text-slate-900">
+                <h2 className="font-display text-lg font-medium text-[#103B47]">
                   {editingEventId ? 'Edit Event' : 'Create New Event'}
                 </h2>
                 {editingEventId && (
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="text-xs font-medium text-indigo-600 hover:text-indigo-700"
+                    className="text-xs font-semibold text-[#1D5A6C] hover:text-[#103B47]"
                   >
                     Cancel edit
                   </button>
@@ -317,7 +320,7 @@ export function AdminDashboardPage() {
               {formApiError && (
                 <div
                   role="alert"
-                  className="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800"
+                  className="mb-4 rounded-lg border border-[#B8593E]/40 bg-[#B8593E]/10 px-3.5 py-2.5 text-sm text-[#8B3A24]"
                 >
                   {formApiError}
                 </div>
@@ -325,7 +328,7 @@ export function AdminDashboardPage() {
 
               <form noValidate onSubmit={(e) => void handleEventSubmit(e)} className="space-y-4">
                 <div>
-                  <label htmlFor="admin-code" className="mb-1 block text-sm font-medium text-slate-700">
+                  <label htmlFor="admin-code" className="mb-1 block text-sm font-medium text-[#103B47]">
                     Event Code
                   </label>
                   <input
@@ -335,15 +338,15 @@ export function AdminDashboardPage() {
                     onChange={(e) => setCode(e.target.value)}
                     aria-invalid={Boolean(fieldErrors.code)}
                     placeholder="e.g. MUM-CON-1"
-                    className="w-full min-h-11 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                    className="w-full min-h-11 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3 py-2 font-mono text-sm text-[#1A1A1A] placeholder:text-[#6B6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                   />
                   {fieldErrors.code && (
-                    <p className="mt-1 text-xs text-rose-700">{fieldErrors.code}</p>
+                    <p className="mt-1 text-xs text-[#B8593E]">{fieldErrors.code}</p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="admin-name" className="mb-1 block text-sm font-medium text-slate-700">
+                  <label htmlFor="admin-name" className="mb-1 block text-sm font-medium text-[#103B47]">
                     Event Name
                   </label>
                   <input
@@ -353,16 +356,16 @@ export function AdminDashboardPage() {
                     onChange={(e) => setName(e.target.value)}
                     aria-invalid={Boolean(fieldErrors.name)}
                     placeholder="e.g. Mumbai Indie Fest"
-                    className="w-full min-h-11 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                    className="w-full min-h-11 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3 py-2 text-sm text-[#1A1A1A] placeholder:text-[#6B6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                   />
                   {fieldErrors.name && (
-                    <p className="mt-1 text-xs text-rose-700">{fieldErrors.name}</p>
+                    <p className="mt-1 text-xs text-[#B8593E]">{fieldErrors.name}</p>
                   )}
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="admin-venue" className="mb-1 block text-sm font-medium text-slate-700">
+                    <label htmlFor="admin-venue" className="mb-1 block text-sm font-medium text-[#103B47]">
                       Venue
                     </label>
                     <input
@@ -372,17 +375,17 @@ export function AdminDashboardPage() {
                       onChange={(e) => setVenue(e.target.value)}
                       aria-invalid={Boolean(fieldErrors.venue)}
                       placeholder="City arena"
-                      className="w-full min-h-11 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                      className="w-full min-h-11 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3 py-2 text-sm text-[#1A1A1A] placeholder:text-[#6B6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                     />
                     {fieldErrors.venue && (
-                      <p className="mt-1 text-xs text-rose-700">{fieldErrors.venue}</p>
+                      <p className="mt-1 text-xs text-[#B8593E]">{fieldErrors.venue}</p>
                     )}
                   </div>
 
                   <div>
                     <label
                       htmlFor="admin-category"
-                      className="mb-1 block text-sm font-medium text-slate-700"
+                      className="mb-1 block text-sm font-medium text-[#103B47]"
                     >
                       Category
                     </label>
@@ -390,7 +393,7 @@ export function AdminDashboardPage() {
                       id="admin-category"
                       value={category}
                       onChange={(e) => setCategory(e.target.value as EventCategory)}
-                      className="w-full min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                      className="w-full min-h-11 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3 py-2 text-sm text-[#1A1A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                     >
                       {CATEGORY_OPTIONS.map((cat) => (
                         <option key={cat} value={cat}>
@@ -404,7 +407,7 @@ export function AdminDashboardPage() {
                 <div>
                   <label
                     htmlFor="admin-starts-at"
-                    className="mb-1 block text-sm font-medium text-slate-700"
+                    className="mb-1 block text-sm font-medium text-[#103B47]"
                   >
                     Start Date & Time
                   </label>
@@ -414,10 +417,10 @@ export function AdminDashboardPage() {
                     value={startsAt}
                     onChange={(e) => setStartsAt(e.target.value)}
                     aria-invalid={Boolean(fieldErrors.startsAt)}
-                    className="w-full min-h-11 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                    className="w-full min-h-11 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3 py-2 text-sm text-[#1A1A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                   />
                   {fieldErrors.startsAt && (
-                    <p className="mt-1 text-xs text-rose-700">{fieldErrors.startsAt}</p>
+                    <p className="mt-1 text-xs text-[#B8593E]">{fieldErrors.startsAt}</p>
                   )}
                 </div>
 
@@ -425,7 +428,7 @@ export function AdminDashboardPage() {
                   <div>
                     <label
                       htmlFor="admin-price"
-                      className="mb-1 block text-sm font-medium text-slate-700"
+                      className="mb-1 block text-sm font-medium text-[#103B47]"
                     >
                       Ticket Price (INR)
                     </label>
@@ -437,17 +440,17 @@ export function AdminDashboardPage() {
                       onChange={(e) => setPriceRupees(e.target.value)}
                       aria-invalid={Boolean(fieldErrors.price)}
                       placeholder="1200"
-                      className="w-full min-h-11 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                      className="w-full min-h-11 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3 py-2 text-sm text-[#1A1A1A] placeholder:text-[#6B6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                     />
                     {fieldErrors.price && (
-                      <p className="mt-1 text-xs text-rose-700">{fieldErrors.price}</p>
+                      <p className="mt-1 text-xs text-[#B8593E]">{fieldErrors.price}</p>
                     )}
                   </div>
 
                   <div>
                     <label
                       htmlFor="admin-seats"
-                      className="mb-1 block text-sm font-medium text-slate-700"
+                      className="mb-1 block text-sm font-medium text-[#103B47]"
                     >
                       {editingEventId ? 'Seats Available' : 'Initial Seats'}
                     </label>
@@ -459,10 +462,10 @@ export function AdminDashboardPage() {
                       onChange={(e) => setSeatsInput(e.target.value)}
                       aria-invalid={Boolean(fieldErrors.seats)}
                       placeholder="100"
-                      className="w-full min-h-11 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                      className="w-full min-h-11 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3 py-2 text-sm text-[#1A1A1A] placeholder:text-[#6B6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                     />
                     {fieldErrors.seats && (
-                      <p className="mt-1 text-xs text-rose-700">{fieldErrors.seats}</p>
+                      <p className="mt-1 text-xs text-[#B8593E]">{fieldErrors.seats}</p>
                     )}
                   </div>
                 </div>
@@ -470,9 +473,9 @@ export function AdminDashboardPage() {
                 <button
                   type="submit"
                   disabled={isSubmittingForm}
-                  className="inline-flex w-full min-h-11 items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                  className="inline-flex w-full min-h-11 items-center justify-center gap-2 rounded-lg bg-[#1D5A6C] px-4 py-2.5 text-sm font-semibold text-[#FDFCF7] hover:bg-[#103B47] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                 >
-                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  <Plus className="h-4 w-4 text-[#EBC783]" aria-hidden="true" />
                   {isSubmittingForm
                     ? 'Saving...'
                     : editingEventId
@@ -487,7 +490,7 @@ export function AdminDashboardPage() {
             {loadError && (
               <div
                 role="alert"
-                className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+                className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#B8593E]/40 bg-[#B8593E]/10 px-4 py-3 text-sm text-[#8B3A24]"
               >
                 <span className="inline-flex items-center gap-2">
                   <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -496,7 +499,7 @@ export function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={() => void loadEvents()}
-                  className="rounded-lg bg-rose-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-800"
+                  className="rounded-lg bg-[#B8593E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#97462F]"
                 >
                   Retry
                 </button>
@@ -508,17 +511,17 @@ export function AdminDashboardPage() {
                 {Array.from({ length: 3 }).map((_, idx) => (
                   <div
                     key={idx}
-                    className="h-36 animate-pulse rounded-2xl border border-slate-200 bg-white p-5"
+                    className="h-36 animate-pulse rounded-2xl border border-[#E8DFC8] bg-white p-5"
                   >
-                    <div className="h-5 w-48 rounded bg-slate-200" />
-                    <div className="mt-3 h-4 w-64 rounded bg-slate-100" />
+                    <div className="h-5 w-48 rounded bg-[#F2ECD9]" />
+                    <div className="mt-3 h-4 w-64 rounded bg-[#F5EFE0]" />
                   </div>
                 ))}
               </div>
             ) : events.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-                <h2 className="text-base font-semibold text-slate-900">No events configured</h2>
-                <p className="mt-1 text-sm text-slate-600">
+              <div className="rounded-2xl border border-dashed border-[#D9CFB8] bg-white p-10 text-center">
+                <h2 className="font-display text-base font-medium text-[#103B47]">No events configured</h2>
+                <p className="mt-1 text-sm text-[#3A3A3A]">
                   Use the form to publish your first event.
                 </p>
               </div>
@@ -533,7 +536,7 @@ export function AdminDashboardPage() {
                   return (
                     <li
                       key={event.id}
-                      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+                      className="rounded-2xl border border-[#E8DFC8] bg-white p-5 shadow-[0_1px_2px_rgba(16,59,71,0.04),0_8px_20px_rgba(16,59,71,0.05)]"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-4">
                         <div className="space-y-1.5">
@@ -543,39 +546,39 @@ export function AdminDashboardPage() {
                             >
                               {categoryMeta.label}
                             </span>
-                            <span className="font-mono text-xs text-slate-500">{event.code}</span>
+                            <span className="rounded bg-[#F2ECD9] px-2 py-0.5 font-mono text-xs text-[#103B47]">{event.code}</span>
                             {isPast && (
-                              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                              <span className="rounded-full border border-[#D9CFB8] bg-[#F5EFE0] px-2 py-0.5 text-xs font-medium text-[#3A3A3A]">
                                 Started / Past
                               </span>
                             )}
                           </div>
 
-                          <h3 className="text-lg font-semibold text-slate-900">{event.name}</h3>
+                          <h3 className="font-display text-lg font-semibold text-[#103B47]">{event.name}</h3>
 
-                          <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">
+                          <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#3A3A3A]">
                             <span className="inline-flex items-center gap-1.5">
-                              <MapPin className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                              <MapPin className="h-4 w-4 text-[#7BAAB8]" aria-hidden="true" />
                               {event.venue}
                             </span>
                             <span className="inline-flex items-center gap-1.5">
-                              <Calendar className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                              <Calendar className="h-4 w-4 text-[#7BAAB8]" aria-hidden="true" />
                               {dateMeta.full}
                             </span>
                           </div>
                         </div>
 
                         <div className="text-right">
-                          <p className="text-lg font-bold text-slate-900">
+                          <p className="font-display text-lg font-semibold text-[#103B47]">
                             {formatInrFromPaise(event.ticketPrice)}
                           </p>
-                          <p className="text-sm font-medium text-slate-600">
+                          <p className="text-sm font-medium text-[#1D5A6C]">
                             {event.seatsAvailable} seats available
                           </p>
                         </div>
                       </div>
 
-                      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E8DFC8] pt-4">
                         <form
                           noValidate
                           onSubmit={(e) => void handleAddSeatsSubmit(e, event)}
@@ -596,17 +599,17 @@ export function AdminDashboardPage() {
                                 [event.id]: e.target.value,
                               }))
                             }
-                            className="w-28 rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                            className="w-28 rounded-lg border border-[#D9CFB8] bg-[#FDFCF7] px-3 py-1.5 text-sm text-[#1A1A1A] placeholder:text-[#6B6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                           />
                           <button
                             type="submit"
                             disabled={addingSeatsId === event.id}
-                            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                            className="rounded-lg border border-[#D9CFB8] bg-white px-3 py-1.5 text-sm font-medium text-[#103B47] hover:bg-[#F5EFE0] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                           >
                             Add Seats
                           </button>
                           {addError && (
-                            <span role="alert" className="text-xs text-rose-700">
+                            <span role="alert" className="text-xs text-[#B8593E]">
                               {addError}
                             </span>
                           )}
@@ -616,7 +619,7 @@ export function AdminDashboardPage() {
                           <button
                             type="button"
                             onClick={() => startEdit(event)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#D9CFB8] bg-white px-3 py-1.5 text-sm font-medium text-[#103B47] hover:bg-[#F5EFE0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
                           >
                             <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                             Edit
@@ -624,7 +627,7 @@ export function AdminDashboardPage() {
                           <button
                             type="button"
                             onClick={() => setEventToDelete(event)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-sm font-medium text-rose-700 hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#B8593E]/50 bg-white px-3 py-1.5 text-sm font-medium text-[#B8593E] hover:bg-[#B8593E]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8593E]"
                           >
                             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                             Delete
@@ -647,18 +650,18 @@ export function AdminDashboardPage() {
           e.preventDefault();
           if (!isDeleting) setEventToDelete(null);
         }}
-        className="m-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-950/60"
+        className="m-auto w-full max-w-md rounded-2xl border border-[#D9CFB8] bg-[#FDFCF7] p-0 text-[#1A1A1A] shadow-[0_20px_50px_rgba(16,59,71,0.22)]"
       >
         {eventToDelete && (
           <div className="p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h1 id={deleteTitleId} className="text-lg font-bold text-slate-900">
+                <h1 id={deleteTitleId} className="font-display text-lg font-semibold text-[#103B47]">
                   Delete Event
                 </h1>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-[#3A3A3A]">
                   Permanently delete{' '}
-                  <span className="font-semibold text-slate-900">{eventToDelete.name}</span> (
+                  <span className="font-semibold text-[#103B47]">{eventToDelete.name}</span> (
                   {eventToDelete.code})? Events with existing bookings cannot be deleted.
                 </p>
               </div>
@@ -666,7 +669,7 @@ export function AdminDashboardPage() {
                 type="button"
                 onClick={() => !isDeleting && setEventToDelete(null)}
                 aria-label="Close dialog"
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-700"
+                className="rounded-lg p-1.5 text-[#6B6B6B] hover:bg-[#F2ECD9] hover:text-[#103B47]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -675,7 +678,7 @@ export function AdminDashboardPage() {
             {deleteError && (
               <div
                 role="alert"
-                className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-800"
+                className="mt-4 rounded-lg border border-[#B8593E]/40 bg-[#B8593E]/10 px-3 py-2 text-sm text-[#8B3A24]"
               >
                 {deleteError}
               </div>
@@ -687,7 +690,7 @@ export function AdminDashboardPage() {
                 autoFocus
                 onClick={() => !isDeleting && setEventToDelete(null)}
                 disabled={isDeleting}
-                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+                className="rounded-lg border border-[#D9CFB8] bg-white px-4 py-2 text-sm font-medium text-[#103B47] hover:bg-[#F5EFE0] disabled:opacity-60"
               >
                 Cancel
               </button>
@@ -695,7 +698,7 @@ export function AdminDashboardPage() {
                 type="button"
                 onClick={() => void handleConfirmDelete()}
                 disabled={isDeleting}
-                className="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-60"
+                className="rounded-lg bg-[#B8593E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#97462F] disabled:opacity-60"
               >
                 {isDeleting ? 'Deleting...' : 'Confirm Delete'}
               </button>

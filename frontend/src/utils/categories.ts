@@ -6,18 +6,18 @@ export const CATEGORY_META: Record<
 > = {
   concert: {
     label: 'Concert',
-    badgeClass: 'bg-violet-100 text-violet-800 border-violet-200',
+    badgeClass: 'bg-[#7C6BAE]/12 text-[#544482] border-[#7C6BAE]/30',
   },
   conference: {
     label: 'Conference',
-    badgeClass: 'bg-sky-100 text-sky-800 border-sky-200',
+    badgeClass: 'bg-[#1D5A6C]/10 text-[#103B47] border-[#1D5A6C]/25',
   },
   sports: {
     label: 'Sports',
-    badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    badgeClass: 'bg-[#A8CDBD]/35 text-[#103B47] border-[#6FA090]/45',
   },
   theatre: {
     label: 'Theatre',
-    badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
+    badgeClass: 'bg-[#EBC783]/35 text-[#6F4E14] border-[#D89A3E]/45',
   },
 };
