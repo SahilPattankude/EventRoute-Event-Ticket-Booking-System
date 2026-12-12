@@ -18,5 +18,9 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 
+# Certificates (downloaded locally for Supabase SSL verification)
+backend/certs/*.crt
+backend/certs/*.pem
+
 # Git bundles
 *.bundle
