@@ -201,5 +201,191 @@ describe('PostgreSQL Repositories', () => {
         },
       ]);
     });
+
+    it('supports create, findById, findByIdForUpdate, hasBookingsForEvent, and cancelIfConfirmed', async () => {
+      const bookedAt = new Date('2026-12-12T10:00:00.000Z');
+      const cancelledAt = new Date('2026-12-12T12:00:00.000Z');
+      const bookingRow = {
+        id: 'b1',
+        user_id: 'u1',
+        event_id: 'e1',
+        tickets: 3,
+        total_price: 150000,
+        booked_at: bookedAt.toISOString(),
+        status: 'confirmed',
+        cancelled_at: null,
+      };
+      const cancelledRow = {
+        ...bookingRow,
+        status: 'cancelled',
+        cancelled_at: cancelledAt.toISOString(),
+      };
+
+      const queryMock = jest
+        .fn()
+        .mockResolvedValueOnce({ rows: [bookingRow], rowCount: 1 })
+        .mockResolvedValueOnce({ rows: [bookingRow], rowCount: 1 })
+        .mockResolvedValueOnce({ rows: [], rowCount: 0 })
+        .mockResolvedValueOnce({ rows: [{ has_bookings: true }], rowCount: 1 })
+        .mockResolvedValueOnce({ rows: [cancelledRow], rowCount: 1 })
+        .mockResolvedValueOnce({ rows: [], rowCount: 0 });
+
+      const executor: QueryExecutor = { query: queryMock };
+      const repo = new PgBookingRepository(executor);
+
+      const created = await repo.create(
+        {
+          userId: 'u1',
+          eventId: 'e1',
+          tickets: 3,
+          totalPrice: 150000,
+          bookedAt,
+        },
+        executor
+      );
+      expect(created.tickets).toBe(3);
+
+      expect(await repo.findById('b1')).toMatchObject({ id: 'b1' });
+      expect(await repo.findByIdForUpdate('missing', executor)).toBeNull();
+      expect(await repo.hasBookingsForEvent('e1')).toBe(true);
+
+      const cancelled = await repo.cancelIfConfirmed('b1', cancelledAt, executor);
+      expect(cancelled).toMatchObject({ status: 'cancelled', cancelledAt });
+      expect(await repo.cancelIfConfirmed('b1', cancelledAt, executor)).toBeNull();
+    });
+  });
+
+  describe('PgUserRepository lookup by ID and non-23505 errors', () => {
+    it('finds user by id and rethrows non-unique-violation errors', async () => {
+      const now = new Date('2026-12-12T10:00:00.000Z');
+      const queryMock = jest
+        .fn()
+        .mockResolvedValueOnce({
+          rows: [
+            {
+              id: 'u1',
+              name: 'Alice',
+              email: 'alice@example.com',
+              password_hash: 'h',
+              role: 'admin',
+              created_at: now.toISOString(),
+            },
+          ],
+          rowCount: 1,
+        })
+        .mockResolvedValueOnce({ rows: [], rowCount: 0 })
+        .mockRejectedValueOnce(new Error('connection reset'));
+
+      const repo = new PgUserRepository({ query: queryMock });
+      expect(await repo.findById('u1')).toMatchObject({ role: 'admin', createdAt: now });
+      expect(await repo.findById('missing')).toBeNull();
+      await expect(
+        repo.create({
+          name: 'Bob',
+          email: 'bob@example.com',
+          passwordHash: 'h',
+          role: 'user',
+        })
+      ).rejects.toThrow('connection reset');
+    });
+  });
+
+  describe('PgEventRepository remaining queries', () => {
+    it('executes create, lookups, upcoming, findAll, update, addSeats, and atomic seat updates', async () => {
+      const startsAt = new Date('2099-12-25T18:00:00.000Z');
+      const ts = new Date('2026-12-12T10:00:00.000Z');
+      const eventRow = {
+        id: 'e1',
+        code: 'EVT-1',
+        name: 'Show',
+        venue: 'Hall',
+        category: 'theatre',
+        starts_at: startsAt.toISOString(),
+        ticket_price: 50000,
+        seats_available: 10,
+        created_at: ts.toISOString(),
+        updated_at: ts.toISOString(),
+      };
+
+      const queryMock = jest
+        .fn()
+        .mockResolvedValueOnce({ rows: [eventRow], rowCount: 1 }) // create
+        .mockResolvedValueOnce({ rows: [eventRow], rowCount: 1 }) // findById
+        .mockResolvedValueOnce({ rows: [], rowCount: 0 }) // findByIdForUpdate null
+        .mockResolvedValueOnce({ rows: [eventRow], rowCount: 1 }) // findByCode
+        .mockResolvedValueOnce({ rows: [eventRow], rowCount: 1 }) // findUpcoming
+        .mockResolvedValueOnce({ rows: [eventRow], rowCount: 1 }) // findAll
+        .mockResolvedValueOnce({ rows: [eventRow], rowCount: 1 }) // update
+        .mockResolvedValueOnce({ rows: [eventRow], rowCount: 1 }) // addSeats
+        .mockResolvedValueOnce({ rows: [], rowCount: 0 }) // decrementSeats null
+        .mockResolvedValueOnce({ rows: [], rowCount: 0 }); // delete false
+
+      const executor: QueryExecutor = { query: queryMock };
+      const repo = new PgEventRepository(executor);
+
+      expect(
+        (
+          await repo.create({
+            code: 'EVT-1',
+            name: 'Show',
+            venue: 'Hall',
+            category: 'theatre',
+            startsAt,
+            ticketPrice: 50000,
+            seatsAvailable: 10,
+          })
+        ).id
+      ).toBe('e1');
+
+      expect(await repo.findById('e1')).toMatchObject({ code: 'EVT-1' });
+      expect(await repo.findByIdForUpdate('e1', executor)).toBeNull();
+      expect(await repo.findByCode('EVT-1')).toMatchObject({ id: 'e1' });
+      expect(await repo.findUpcoming(ts)).toHaveLength(1);
+      expect(await repo.findAll()).toHaveLength(1);
+      expect(
+        await repo.update('e1', {
+          code: 'EVT-1',
+          name: 'Show',
+          venue: 'Hall',
+          category: 'theatre',
+          startsAt,
+          ticketPrice: 50000,
+          seatsAvailable: 10,
+          updatedAt: ts,
+        })
+      ).toMatchObject({ id: 'e1' });
+      expect(await repo.addSeats('e1', 5, ts)).toMatchObject({ id: 'e1' });
+      expect(await repo.decrementSeatsIfAvailable('e1', 2, ts, executor)).toBeNull();
+      expect(await repo.delete('missing')).toBe(false);
+    });
+
+    it('maps 23505 on update and rethrows unexpected repository errors', async () => {
+      const dupErr = Object.assign(new Error('dup'), { code: '23505' });
+      const repo = new PgEventRepository({
+        query: jest
+          .fn()
+          .mockRejectedValueOnce(dupErr)
+          .mockRejectedValueOnce(new Error('db down'))
+          .mockRejectedValueOnce(new Error('db down')),
+      });
+
+      await expect(
+        repo.update('e1', { code: 'DUP', updatedAt: new Date() })
+      ).rejects.toMatchObject({ statusCode: 409, code: 'EVENT_CODE_TAKEN' });
+
+      await expect(
+        repo.create({
+          code: 'X',
+          name: 'Y',
+          venue: 'Z',
+          category: 'sports',
+          startsAt: new Date(),
+          ticketPrice: 100,
+          seatsAvailable: 1,
+        })
+      ).rejects.toThrow('db down');
+
+      await expect(repo.delete('e1')).rejects.toThrow('db down');
+    });
   });
 });
