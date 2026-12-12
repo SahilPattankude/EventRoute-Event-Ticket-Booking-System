@@ -4,11 +4,11 @@
 
 | Layer | Suite Command | Executed Status | Passed / Failed | Coverage (Stmts / Branch / Funcs / Lines) |
 |---|---|---|---|---|
-| Backend Unit & Supertest API | `npm run test:unit -- --runInBand --coverage` | Executed & Passed | 17 suites / 63 tests passed, 0 failed | 94.19% / 81.53% / 97.65% / 94.26% |
+| Backend Unit & Supertest API | `npm run test:unit -- --runInBand --coverage` | Executed & Passed | 17 suites / 66 tests passed, 0 failed | 94.26% / 81.93% / 97.69% / 94.33% |
 | Backend PostgreSQL Integration & Concurrency | `npm run test:integration` | **Pending Execution** | 0 executed (requires local PostgreSQL via `TEST_DATABASE_URL`) | — |
 | Backend Typecheck | `npm run typecheck` | Executed & Passed | 0 errors | — |
 | Backend Production Build | `npm run build` | Executed & Passed | Compiled cleanly | — |
-| Frontend Component & Routing Tests | `npm run test:coverage` | Executed & Passed | 8 files / 20 tests passed, 0 failed | 92.69% / 80.56% / 81.44% / 92.69% |
+| Frontend Component & Routing Tests | `npm run test:coverage` | Executed & Passed | 8 files / 22 tests passed, 0 failed | 92.82% / 80.75% / 83.50% / 92.82% |
 | Frontend Typecheck | `npm run typecheck` | Executed & Passed | 0 errors | — |
 | Frontend Production Build | `npm run build` | Executed & Passed | Built cleanly (`vite build`) | — |
 
@@ -23,16 +23,16 @@ npm.cmd run test:unit -- --runInBand --coverage
 ```
 
 - **Test Suites:** `17 passed, 17 total`
-- **Tests:** `63 passed, 63 total`
+- **Tests:** `66 passed, 66 total`
 - **Uncovered / Shortfall Notes:**
-  - Overall statement coverage (`94.19%`), function coverage (`97.65%`), and line coverage (`94.26%`) exceed 90%.
-  - Overall branch coverage (`81.53%`) is below 90%, primarily due to defensive edge branches in controllers (`bookingController.ts`, `eventController.ts`), `pool.ts`, `env.ts`, `jwtTokenService.ts` fallbacks, and live PostgreSQL transaction edge branches not executed without a running PostgreSQL instance.
+  - Overall statement coverage (`94.26%`), function coverage (`97.69%`), and line coverage (`94.33%`) exceed 90%.
+  - Overall branch coverage (`81.93%`) is below 90%, primarily due to defensive edge branches in controllers (`bookingController.ts`, `eventController.ts`), `pool.ts`, `env.ts`, `jwtTokenService.ts` fallbacks, and live PostgreSQL transaction edge branches not executed without a running PostgreSQL instance.
 
 ### Covered Test Suites (`backend/tests/unit`)
-- `app.test.ts` — Express health endpoint, `helmet` security headers, and multi-origin `CORS_ORIGIN` parsing
+- `app.test.ts` — Express health endpoint, `helmet` security headers, multi-origin `CORS_ORIGIN` parsing, and JSON `404 NOT_FOUND` catch-all
 - `env.test.ts` — Environment schema validation (`JWT_SECRET >= 32 chars`, URL/host validation, `validateTestDatabaseUrl` safeguards)
 - `database.test.ts` — `PgTransactionManager` (`BEGIN`/`COMMIT`/`ROLLBACK` and client release), `runMigrations` ordering/idempotency, `ENABLE ROW LEVEL SECURITY` check on `001_initial_schema.sql`, and `buildPoolConfig` strict TLS / `DATABASE_SSL_CA` & `.crt` loading
-- `repositories.test.ts` — Parameterized SQL generation, email normalization, Postgres `23505` / `23503` error mapping, locking, and atomic seat updates
+- `repositories.test.ts` — Parameterized SQL generation, `ILIKE` wildcard escaping (`%`, `_`, `\`), email normalization, Postgres `23505` / `23503` error mapping, locking, and atomic seat updates
 - `authService.test.ts` — Normal user registration, case-insensitive duplicate email checks, bcrypt verification, generic invalid login response, and JWT expiry/verification
 - `authRoutes.test.ts` — Public `/api/auth/register` & `/api/auth/login` Supertest routes, passwordHash omission, and login rate limiting (`429`)
 - `authMiddleware.test.ts` — Missing/malformed/expired Bearer tokens (`401`) and `requireRole('admin')` (`403`)
@@ -40,12 +40,12 @@ npm.cmd run test:unit -- --runInBand --coverage
 - `eventRoutes.test.ts` — Admin authorization enforcement on every admin endpoint, UUID validation, and CRUD HTTP responses
 - `eventSearch.test.ts` — Upcoming-only event listing ordering and combined search filter validation (`from > to`, `minPrice > maxPrice`)
 - `bookingValidation.test.ts` — Exact booking precedence (`404 EVENT_NOT_FOUND` -> `400 EVENT_ALREADY_STARTED` -> `400 invalid ticket count` -> `400 INSUFFICIENT_SEATS`), start-time equality boundary, and non-mutation on failure
-- `bookingTransaction.test.ts` — Transactional booking (`ticketPrice * tickets`), row locking, and rollback when persistence fails
+- `bookingAtomic.test.ts` — Transactional booking (`ticketPrice * tickets`), row locking, and rollback when persistence fails
 - `addSeats.test.ts` — Admin `add-seats` precedence (`401/403 -> 404 -> 400`), atomic seat increments, and non-mutation on invalid counts
 - `myBookings.test.ts` — User isolation, newest-first sorting, confirmed & cancelled inclusion, and historical `totalPrice` preservation
-- `cancellation.test.ts` — Exact cancellation precedence (`404 -> 403 -> 409 BOOKING_ALREADY_CANCELLED -> 400 EVENT_ALREADY_STARTED`), atomic seat restoration, and start-time boundary
+- `cancelBooking.test.ts` — Exact cancellation precedence (`404 -> 403 -> 409 BOOKING_ALREADY_CANCELLED -> 400 EVENT_ALREADY_STARTED`), atomic seat restoration, and start-time boundary
 - `seeder.test.ts` — Idempotent admin seeder and non-production guard on `seedDemoEvents`
-- `errorHandler.test.ts` — Standardized error JSON structure, `INVALID_JSON` (`400`), and opaque `INTERNAL_SERVER_ERROR` (`500`)
+- `errorHandler.test.ts` — Standardized error JSON structure, `INVALID_JSON` (`400`), `PAYLOAD_TOO_LARGE` (`413`), and opaque `INTERNAL_SERVER_ERROR` (`500`)
 
 ---
 
@@ -58,18 +58,18 @@ npm.cmd run test:coverage
 ```
 
 - **Test Files:** `8 passed (8)`
-- **Tests:** `20 passed (20)`
-- **Coverage:** `92.69%` Statements / `80.56%` Branches / `81.44%` Functions / `92.69%` Lines
-- **Build (`npm run build`):** `dist/index.html` (`0.88 kB`), CSS (`23.42 kB`), JS (`335.26 kB`) via `tsc -b && vite build`.
+- **Tests:** `22 passed (22)`
+- **Coverage:** `92.82%` Statements / `80.75%` Branches / `83.50%` Functions / `92.82%` Lines
+- **Build (`npm run build`):** `dist/index.html` (`0.88 kB`), CSS (`23.47 kB`), JS (`336.28 kB`) via `tsc -b && vite build`.
 
 ### Covered Frontend Suites (`frontend/src/tests`)
 - `apiClient.test.ts` — Optional hosted `VITE_API_BASE_URL` prefixing and relative `/api` fallback
 - `currency.test.ts` — INR paise formatting (`formatInrFromPaise`), rupee-to-paise conversion, and validation
 - `authPages.test.tsx` — Login/Register client-side validation, API error banners, password visibility toggle, and redirect on success
-- `eventsDashboard.test.tsx` — Event card rendering in INR, sold-out/started disabled Book buttons with reasons, rupee-to-paise search filters, clear filters, and admin nav hiding
+- `eventsDashboard.test.tsx` — Event card rendering in INR, sold-out/started disabled Book buttons with reasons, rupee-to-paise search filters, clear filters, live `BookingDialog` availability sync on refresh, and admin nav hiding
 - `bookingDialog.test.tsx` — Min/max/non-integer validation, live INR calculation, single booking submission, concurrent availability error handling, and availability refresh
 - `myBookingsPage.test.tsx` — Confirmed/cancelled badges, Cancel visibility rules (hidden for cancelled and started bookings), confirmation modal, refresh on cancel, and empty state
-- `adminDashboard.test.tsx` — Admin create validation & `EVENT_CODE_TAKEN` inline error, edit flow, add-seats validation (`>= 1`), delete confirmation `<dialog>`, and `EVENT_HAS_BOOKINGS` error display
+- `adminDashboard.test.tsx` — Admin create validation & `EVENT_CODE_TAKEN` inline error, edit flow (omitting unchanged `seatsAvailable`), add-seats validation (`>= 1`), delete confirmation `<dialog>`, and `EVENT_HAS_BOOKINGS` error display
 - `App.test.tsx` — Unauthenticated redirect to `/login`, normal user blocked from `/admin`, and admin user allowed on `/admin`
 
 ---
