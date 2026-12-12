@@ -146,6 +146,24 @@ describe('PostgreSQL Repositories', () => {
       expect(params).toContain(10000);
       expect(params).toContain(100000);
     });
+
+    it('escapes SQL wildcard characters (%, _, \\) in q and venue filters with ESCAPE clause', async () => {
+      const now = new Date('2026-12-12T10:00:00.000Z');
+      const queryMock = jest.fn().mockResolvedValue({ rows: [], rowCount: 0 });
+      const executor: QueryExecutor = { query: queryMock };
+      const repo = new PgEventRepository(executor);
+
+      await repo.searchUpcoming(now, {
+        q: '50%_off\\vip',
+        venue: 'Hall_A%',
+      });
+
+      const [sql, params] = queryMock.mock.calls[0] as [string, unknown[]];
+      expect(sql).toMatch(/name ILIKE \$2 ESCAPE '\\\\'/i);
+      expect(sql).toMatch(/venue ILIKE \$3 ESCAPE '\\\\'/i);
+      expect(params).toContain('%50\\%\\_off\\\\vip%');
+      expect(params).toContain('%Hall\\_A\\%%');
+    });
   });
 
   describe('PgBookingRepository', () => {
