@@ -1,3 +1,4 @@
+import cors from 'cors';
 import express, { Express, Request, Response } from 'express';
 import helmet from 'helmet';
 import { errorHandler } from './middleware/errorHandler';
@@ -17,6 +18,11 @@ export function createApp(deps: AppDependencies = {}): Express {
   const app = express();
 
   app.use(helmet());
+  app.use(
+    cors({
+      origin: deps.corsOrigin ?? 'http://localhost:5173',
+    })
+  );
   app.use(express.json());
 
   app.get('/api/health', (_req: Request, res: Response) => {
