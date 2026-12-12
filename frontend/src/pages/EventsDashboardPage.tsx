@@ -18,7 +18,8 @@ export function EventsDashboardPage({
   const { api } = useAuth();
 
   const [events, setEvents] = useState<EventItem[]>([]);
-  const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
+  const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
+  const selectedEvent = events.find((item) => item.id === selectedEventId) ?? null;
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [filterError, setFilterError] = useState<string | null>(null);
@@ -372,7 +373,7 @@ export function EventsDashboardPage({
                 key={event.id}
                 event={event}
                 onBook={(selected) => {
-                  setSelectedEvent(selected);
+                  setSelectedEventId(selected.id);
                   onSelectEventToBook?.(selected);
                 }}
               />
@@ -383,7 +384,7 @@ export function EventsDashboardPage({
 
       <BookingDialog
         event={selectedEvent}
-        onClose={() => setSelectedEvent(null)}
+        onClose={() => setSelectedEventId(null)}
         onBooked={loadUpcoming}
         onRefreshEvents={loadUpcoming}
       />

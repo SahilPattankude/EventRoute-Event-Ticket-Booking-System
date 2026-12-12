@@ -53,11 +53,13 @@ export function BookingDialog({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmedBooking, setConfirmedBooking] = useState<BookingItem | null>(null);
 
+  const eventId = event?.id ?? null;
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
-    if (event) {
+    if (eventId) {
       setTicketsInput('1');
       setFieldError(null);
       setApiError(null);
@@ -68,7 +70,7 @@ export function BookingDialog({
     } else if (dialog.open) {
       dialog.close();
     }
-  }, [event]);
+  }, [eventId]);
 
   if (!event) {
     return null;
