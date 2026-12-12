@@ -169,4 +169,61 @@ describe('Events Dashboard, Filters & Navbar', () => {
     );
     expect(screen.getByRole('link', { name: /admin/i })).toBeInTheDocument();
   });
+
+  it('updates open BookingDialog seat availability after background refresh on booking error', async () => {
+    const user = userEvent.setup({ delay: null });
+    const initiallyFiveSeats: EventItem = { ...upcomingEvent, seatsAvailable: 5 };
+    const updatedTwoSeats: EventItem = { ...upcomingEvent, seatsAvailable: 2 };
+
+    vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify([initiallyFiveSeats]), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        })
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            error: {
+              code: 'INSUFFICIENT_SEATS',
+              message: 'Requested tickets exceed available seats',
+            },
+          }),
+          { status: 400, headers: { 'Content-Type': 'application/json' } }
+        )
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify([updatedTwoSeats]), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        })
+      );
+
+    render(
+      <AuthProvider>
+        <MemoryRouter>
+          <EventsDashboardPage />
+        </MemoryRouter>
+      </AuthProvider>
+    );
+
+    await screen.findByText('5 seats left');
+    await user.click(screen.getByRole('button', { name: /book/i }));
+
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveTextContent('5 seats available');
+
+    const input = screen.getByLabelText(/number of tickets/i);
+    await user.clear(input);
+    await user.type(input, '4');
+    await user.click(screen.getByRole('button', { name: /confirm booking/i }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      /requested tickets exceed available seats/i
+    );
+    await waitFor(() => {
+      expect(dialog).toHaveTextContent('2 seats available');
+    });
+  });
 });
