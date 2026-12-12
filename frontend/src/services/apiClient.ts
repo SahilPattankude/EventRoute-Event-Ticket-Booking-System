@@ -22,6 +22,7 @@ export class ApiRequestError extends Error {
 export interface ApiClientConfig {
   getToken: () => string | null;
   onUnauthorized?: () => void;
+  baseUrl?: string;
 }
 
 export interface EventMutationPayload {

@@ -140,4 +140,24 @@ describe('buildPoolConfig TLS configuration', () => {
       fs.rmSync(tempDir, { recursive: true, force: true });
     }
   });
+
+  it('loads inline PEM certificate from DATABASE_SSL_CA environment variable when set', () => {
+    const prev = process.env.DATABASE_SSL_CA;
+    process.env.DATABASE_SSL_CA =
+      '-----BEGIN CERTIFICATE-----\\nINLINE_ENV_CA\\n-----END CERTIFICATE-----';
+
+    try {
+      const config = buildPoolConfig(
+        'postgresql://postgres.ref:pass@aws-0-ap-south-1.pooler.supabase.com:5432/postgres',
+        5
+      );
+      expect(config.ssl).toEqual({
+        rejectUnauthorized: true,
+        ca: '-----BEGIN CERTIFICATE-----\nINLINE_ENV_CA\n-----END CERTIFICATE-----',
+      });
+    } finally {
+      if (prev === undefined) delete process.env.DATABASE_SSL_CA;
+      else process.env.DATABASE_SSL_CA = prev;
+    }
+  });
 });

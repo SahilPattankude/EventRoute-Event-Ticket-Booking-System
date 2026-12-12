@@ -10,4 +10,22 @@ describe('Express Application Health & Security Baseline', () => {
     expect(response.body).toEqual({ status: 'ok' });
     expect(response.headers['x-content-type-options']).toBe('nosniff');
   });
+
+  it('supports comma-separated CORS_ORIGIN values for multi-environment Vercel deployment', async () => {
+    const app = createApp({
+      corsOrigin: 'http://localhost:5173, https://eventroute.vercel.app',
+    });
+
+    const allowed = await request(app)
+      .get('/api/health')
+      .set('Origin', 'https://eventroute.vercel.app');
+    expect(allowed.headers['access-control-allow-origin']).toBe(
+      'https://eventroute.vercel.app'
+    );
+
+    const blocked = await request(app)
+      .get('/api/health')
+      .set('Origin', 'https://evil.example.com');
+    expect(blocked.headers['access-control-allow-origin']).toBeUndefined();
+  });
 });
