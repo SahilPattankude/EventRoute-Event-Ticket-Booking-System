@@ -40,7 +40,7 @@ describe('AdminDashboardPage', () => {
   }
 
   it('validates create event form, converts rupees to paise, and shows duplicate event code error inline', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const fetchSpy = vi
       .spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(
@@ -189,5 +189,48 @@ describe('AdminDashboardPage', () => {
     expect(
       await screen.findByText(/cannot delete an event with existing bookings/i)
     ).toBeInTheDocument();
+  });
+
+  it('omits unchanged seatsAvailable when editing other event fields to avoid clobbering bookings', async () => {
+    const user = userEvent.setup({ delay: null });
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify([sampleEvent]), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        })
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ ...sampleEvent, name: 'Updated Show Name' }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        })
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify([{ ...sampleEvent, name: 'Updated Show Name' }]), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        })
+      );
+
+    renderAdminDashboard();
+    expect(await screen.findByText('Mumbai Jazz Night')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /edit/i }));
+    const nameInput = screen.getByLabelText(/event name/i);
+    await user.clear(nameInput);
+    await user.type(nameInput, 'Updated Show Name');
+    await user.click(screen.getByRole('button', { name: /save changes/i }));
+
+    await waitFor(() => {
+      const putCall = fetchSpy.mock.calls.find(
+        ([url, init]) => url === '/api/events/e1' && init?.method === 'PUT'
+      );
+      expect(putCall).toBeDefined();
+      const body = JSON.parse(String(putCall![1]?.body));
+      expect(body.name).toBe('Updated Show Name');
+      expect(body).not.toHaveProperty('seatsAvailable');
+    });
   });
 });
