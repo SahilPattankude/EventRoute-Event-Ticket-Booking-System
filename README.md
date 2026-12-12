@@ -302,7 +302,10 @@ git bundle verify <your-full-name>.bundle
 - **Antigravity** (AI coding assistant)
 
 ### How I used them
-- Used Antigravity interactively across strict Red → Green → Refactor phases to scaffold the monorepo, implement backend layered architecture (migrations, `pg` repositories, JWT/bcrypt auth, Zod validation, atomic booking/cancellation services, Supertest suites, and PostgreSQL concurrency tests), build the React/Tailwind SPA and Vitest component suites, enforce `.githooks/commit-msg` trailers, and draft project documentation (`README.md`, `TEST_REPORT.md`).
+- **Architecture & Monorepo Setup:** Used Antigravity to scaffold the TypeScript monorepo (`/backend` and `/frontend`), SQL migrations, `.githooks/commit-msg` co-author trailer enforcement, and single-command local dev runner (`npm run dev`).
+- **Strict Test-First Development (Red → Green):** Collaborated test-first across every backend domain rule and React page — writing failing Jest/Supertest and Vitest/RTL suites before implementing `AuthService`, `EventService`, transactional `BookingService`, Zod validation, and SPA views.
+- **Debugging & Environment Integration:** Used AI to diagnose and resolve Supabase Session Pooler TLS verification (`prod-ca-2021.crt` / `DATABASE_SSL_CA`), local port/CORS configuration (`localhost:3000` → `localhost:5000`), and Vercel deployment configs.
+- **Quality Audit & Hardening:** Ran a read-only audit against the kata requirements and applied test-first fixes for SQL `ILIKE` wildcard escaping, `413` payload / `404` JSON error handling, live `BookingDialog` seat synchronization, admin edit partial-update safety, and focus-visible outlines.
 
 ### Reflection
 Using AI during this assessment helped me speed up development while following the Red-Green-Refactor approach. It helped me understand how writing tests before implementation can improve code quality, reliability, and maintainability.
