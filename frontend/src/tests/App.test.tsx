@@ -11,7 +11,7 @@ describe('App routing and authentication guards', () => {
   it('redirects unauthenticated users to login page', () => {
     render(<App />);
     expect(
-      screen.getByRole('heading', { name: /sign in to your account/i })
+      screen.getByRole('heading', { name: /sign in to stagepass/i })
     ).toBeInTheDocument();
   });
 
@@ -21,11 +21,13 @@ describe('App routing and authentication guards', () => {
       'auth_user',
       JSON.stringify({ id: 'u1', name: 'Normal User', email: 'u@example.com', role: 'user' })
     );
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-      new Response(JSON.stringify([]), {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' },
-      })
+    vi.spyOn(globalThis, 'fetch').mockImplementation(() =>
+      Promise.resolve(
+        new Response(JSON.stringify([]), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        })
+      )
     );
 
     window.history.pushState({}, '', '/admin');
