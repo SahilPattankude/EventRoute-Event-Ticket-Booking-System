@@ -11,7 +11,7 @@ describe('App routing and authentication guards', () => {
   it('redirects unauthenticated users to login page', () => {
     render(<App />);
     expect(
-      screen.getByRole('heading', { name: /sign in to stagepass/i })
+      screen.getByRole('heading', { name: /sign in to eventroute/i })
     ).toBeInTheDocument();
   });
 

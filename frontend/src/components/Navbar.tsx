@@ -32,7 +32,7 @@ export function Navbar() {
           <NavLink
             to="/"
             className="inline-flex items-center rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
-            aria-label="StagePass home"
+            aria-label="EventRoute home"
           >
             <BrandMark size="sm" />
           </NavLink>

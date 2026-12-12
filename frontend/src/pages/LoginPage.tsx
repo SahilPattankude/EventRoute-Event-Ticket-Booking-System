@@ -67,7 +67,7 @@ export function LoginPage() {
             <BrandMark size="md" />
           </div>
           <h1 className="font-display text-2xl font-medium text-[#103B47]">
-            Sign in to StagePass
+            Sign in to EventRoute
           </h1>
           <p className="mt-1 font-serif-accent italic text-base text-[#3A3A3A]">
             Book concerts, conferences, sports, and theatre events.

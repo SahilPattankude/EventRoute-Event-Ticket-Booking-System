@@ -1,5 +1,5 @@
 /**
- * Custom Peacock Teal & Saffron Gold SVG emblem and Fraunces wordmark for StagePass.
+ * Custom Peacock Teal & Saffron Gold SVG emblem and Fraunces wordmark for EventRoute.
  */
 export function BrandMark({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
   const iconBox =
@@ -43,7 +43,7 @@ export function BrandMark({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
       <span
         className={`font-display ${textSize} font-medium tracking-tight text-[#103B47]`}
       >
-        Stage<em className="italic font-semibold text-[#D89A3E]">Pass</em>
+        Event<em className="italic font-semibold text-[#D89A3E]">Route</em>
       </span>
     </span>
   );

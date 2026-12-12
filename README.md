@@ -1,4 +1,4 @@
-# Event Ticket Booking System (StagePass)
+# Event Ticket Booking System (EventRoute)
 
 Full-stack **Event Ticket Booking System** built using strict **Red → Green → Refactor** Test-Driven Development (TDD), layered Clean Architecture, TypeScript (strict mode), Express.js, PostgreSQL (Supabase Session Pooler), React 19, Vite, and Tailwind CSS v4.
 
