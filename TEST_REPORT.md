@@ -8,7 +8,7 @@
 | Backend PostgreSQL Integration & Concurrency | `npm run test:integration` | **Pending Execution** | 0 executed (requires local PostgreSQL via `TEST_DATABASE_URL`) | — |
 | Backend Typecheck | `npm run typecheck` | Executed & Passed | 0 errors | — |
 | Backend Production Build | `npm run build` | Executed & Passed | Compiled cleanly | — |
-| Frontend Component & Routing Tests | `npm run test:coverage` | Executed & Passed | 8 files / 23 tests passed, 0 failed | 93.42% / 83.00% / 83.50% / 93.42% |
+| Frontend Component & Routing Tests | `npm run test:coverage` | Executed & Passed | 8 files / 24 tests passed, 0 failed | 93.42% / 83.04% / 83.50% / 93.42% |
 | Frontend Typecheck | `npm run typecheck` | Executed & Passed | 0 errors | — |
 | Frontend Production Build | `npm run build` | Executed & Passed | Built cleanly (`vite build`) | — |
 
@@ -58,9 +58,9 @@ npm.cmd run test:coverage
 ```
 
 - **Test Files:** `8 passed (8)`
-- **Tests:** `23 passed (23)`
-- **Coverage:** `93.42%` Statements / `83.00%` Branches / `83.50%` Functions / `93.42%` Lines
-- **Build (`npm run build`):** `dist/index.html` (`0.88 kB`), CSS (`23.66 kB`), JS (`336.42 kB`) via `tsc -b && vite build`.
+- **Tests:** `24 passed (24)`
+- **Coverage:** `93.42%` Statements / `83.04%` Branches / `83.50%` Functions / `93.42%` Lines
+- **Build (`npm run build`):** `dist/index.html` (`0.95 kB`), CSS (`23.66 kB`), JS (`336.42 kB`) via `tsc -b && vite build`.
 
 ### Covered Frontend Suites (`frontend/src/tests`)
 - `apiClient.test.ts` — Optional hosted `VITE_API_BASE_URL` prefixing and relative `/api` fallback
@@ -70,7 +70,7 @@ npm.cmd run test:coverage
 - `bookingDialog.test.tsx` — Min/max/non-integer validation, live INR calculation, single booking submission, concurrent availability error handling, and availability refresh
 - `myBookingsPage.test.tsx` — Confirmed/cancelled badges, Cancel visibility rules (hidden for cancelled and started bookings), confirmation modal, refresh on cancel, and empty state
 - `adminDashboard.test.tsx` — Admin create validation & `EVENT_CODE_TAKEN` inline error, edit flow (omitting unchanged `seatsAvailable`), add-seats validation (`>= 1`), delete confirmation `<dialog>`, and `EVENT_HAS_BOOKINGS` error display
-- `App.test.tsx` — Unauthenticated redirect to `/login`, normal user blocked from `/admin`, and admin user allowed on `/admin`
+- `App.test.tsx` — Unauthenticated redirect to `/login`, normal user blocked from `/admin`, admin user allowed on `/admin`, and SVG favicon link in `index.html`
 
 ---
 
