@@ -49,7 +49,9 @@ export function RegisterPage() {
     if (password.length < 8) {
       errors.password = 'Password must be at least 8 characters long.';
     }
-    if (confirmPassword !== password) {
+    if (!confirmPassword) {
+      errors.confirmPassword = 'Please confirm your password.';
+    } else if (confirmPassword !== password) {
       errors.confirmPassword = 'Passwords do not match.';
     }
 
