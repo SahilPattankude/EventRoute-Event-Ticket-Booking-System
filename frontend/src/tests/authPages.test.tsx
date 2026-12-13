@@ -63,7 +63,7 @@ describe('Frontend Authentication, Validation & Route Protection', () => {
   });
 
   it('validates registration fields, toggles password visibility, and registers user', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
       new Response(
         JSON.stringify({
@@ -84,6 +84,10 @@ describe('Frontend Authentication, Validation & Route Protection', () => {
         </MemoryRouter>
       </AuthProvider>
     );
+
+    await user.click(screen.getByRole('button', { name: /create account/i }));
+    expect(await screen.findByText(/full name is required/i)).toBeInTheDocument();
+    expect(screen.getByText(/please confirm your password/i)).toBeInTheDocument();
 
     const passwordInput = screen.getByLabelText(/^password/i);
     expect(passwordInput).toHaveAttribute('type', 'password');
