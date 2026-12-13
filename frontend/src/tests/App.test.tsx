@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import indexHtml from '../../index.html?raw';
 import App from '../App';
 
 describe('App routing and authentication guards', () => {
@@ -47,5 +48,9 @@ describe('App routing and authentication guards', () => {
     window.history.pushState({}, '', '/admin');
     render(<App />);
     expect(await screen.findByRole('heading', { name: /admin dashboard/i })).toBeInTheDocument();
+  });
+
+  it('includes EventRoute SVG favicon link in index.html', () => {
+    expect(indexHtml).toMatch(/<link[^>]*rel=["']icon["'][^>]*href=["']\/favicon\.svg["']/i);
   });
 });
