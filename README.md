@@ -2,6 +2,11 @@
 
 Full-stack **Event Ticket Booking System** built using strict **Red → Green → Refactor** Test-Driven Development (TDD), layered Clean Architecture, TypeScript (strict mode), Express.js, PostgreSQL (Supabase Session Pooler), React 19, Vite, and Tailwind CSS v4.
 
+## Live Deployment
+
+- **Frontend SPA (Vercel):** https://event-route-event-ticket-booking-sy.vercel.app/
+- **Backend API Health Check (Vercel):** https://backend-liart-nine-69.vercel.app/api/health
+
 ---
 
 ## Features
@@ -262,7 +267,7 @@ All errors return uniform JSON:
 
 ## Screenshots
 
-All screenshots below were captured from the live running application (`http://localhost:5173` → `http://localhost:5000` → Supabase PostgreSQL with `npm run seed:demo`).
+All screenshots below were captured from the live running application connected to Express (`http://localhost:5000`) and Supabase PostgreSQL with `npm run seed:demo` (captured when the local Vite dev server ran on `:5173`, before configuring `:3000`).
 
 ### Authentication (`Login` & `Register`)
 ![Login page](screenshots/01-login.png)
@@ -287,7 +292,7 @@ All screenshots below were captured from the live running application (`http://l
 
 ## Submission Instructions (Git Bundle)
 
-Once any remaining manual items (local Docker PostgreSQL integration run if desired, complete `/prompts` session export, and your personal reflection below) are committed:
+If submitting as a Git bundle instead of a public GitHub repository (after committing any optional items such as a local Docker PostgreSQL integration run or additional `/prompts` session logs):
 
 ```bash
 git bundle create <your-full-name>.bundle --all
