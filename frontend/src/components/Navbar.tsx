@@ -13,7 +13,7 @@ export function Navbar() {
   };
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C] ${
+    `inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 sm:px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C] ${
       isActive
         ? 'bg-[#F5EFE0] text-[#103B47] ring-1 ring-[#D9CFB8]'
         : 'text-[#3A3A3A] hover:bg-[#F2ECD9]/70 hover:text-[#103B47]'
@@ -27,8 +27,8 @@ export function Navbar() {
       >
         Skip to main content
       </a>
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-6">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2.5 px-4 py-3 sm:px-6 lg:px-8">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6">
           <NavLink
             to="/"
             className="inline-flex items-center rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5A6C]"
@@ -37,7 +37,7 @@ export function Navbar() {
             <BrandMark size="sm" />
           </NavLink>
 
-          <nav aria-label="Primary" className="flex items-center gap-1 sm:gap-2">
+          <nav aria-label="Primary" className="flex flex-wrap items-center gap-1 sm:gap-2">
             <NavLink to="/" end className={linkClass}>
               <CalendarDays className="h-4 w-4" aria-hidden="true" />
               Events
