@@ -226,4 +226,26 @@ describe('Events Dashboard, Filters & Navbar', () => {
       expect(dialog).toHaveTextContent('2 seats available');
     });
   });
+
+  it('configures Navbar containers with flex-wrap and nowrap links to prevent mobile horizontal overflow', () => {
+    localStorage.setItem(
+      'auth_user',
+      JSON.stringify({ id: 'a1', name: 'Admin', email: 'admin@example.com', role: 'admin' })
+    );
+
+    render(
+      <AuthProvider>
+        <MemoryRouter>
+          <Navbar />
+        </MemoryRouter>
+      </AuthProvider>
+    );
+
+    const nav = screen.getByRole('navigation', { name: /primary/i });
+    expect(nav.className).toContain('flex-wrap');
+    expect(nav.parentElement?.className).toContain('flex-wrap');
+    expect(screen.getByRole('link', { name: /my bookings/i }).className).toContain(
+      'whitespace-nowrap'
+    );
+  });
 });
